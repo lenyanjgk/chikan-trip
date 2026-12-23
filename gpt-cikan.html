@@ -15,6 +15,8 @@
        相关步行时间/出发时间已按新位置重算并标「估算」，早点名/夜宵取货点改长盛餐厅一带；
     ⑦ v3 放大图核实：荣安楼在西北河湾（估 10min，Day1 降级可选支线）；美食功能由牛圩路小食街承载（旅店正北 2min）；
        长盛早餐步行按 10min 预留；有树有屋咖啡在景区外不排入；摩登剧场剧目《摩登时代》；室内剧「每日最多 2 场」与跨年夜特殊限制并列展示。
+    ⑧ 【2026-12-23 用户修订】Day1 上午补入出发段：08:00 起床收拾 → 09:30 出门去宝宝那里（车程 1.5h，11:00 到）→ 在那随便吃点午饭 → 12:30 上车出发（车程 1.5h，14:00 到赤坎）→ 到赤坎先吃一点垫肚子 → 14:50 入住 → 16:30 空档吃正经晚饭 → 夜里照旧夜宵；
+       上午两站（家 / 宝宝那里）为行程外地点，不画进园区地图，定位按钮改为「看这一站」。
 -->
 <html lang="zh-CN" data-theme="night">
 <head>
@@ -244,7 +246,7 @@ footer{padding:18px 14px;text-align:center;font-size:11.5px;color:var(--sub)}
   <div id="sparks"></div>
   <button class="themeBtn" id="themeBtn" title="切换日/夜模式">🌙</button>
   <h1>赤坎跨年 · 12.31–1.1</h1>
-  <div class="sub">开平·赤坎华侨古镇 · 情侣两日 · 大本营：荣安旅店<span class="tiny">（长盛旅店隔壁 · 西北河湾）</span></div>
+  <div class="sub">开平·赤坎华侨古镇 · 情侣两日 · 大本营：荣安旅店<span class="tiny">（长盛旅店隔壁 · 西北河湾）· Day1 上午先去宝宝那里，12:30 上车</span></div>
   <div class="tabs">
     <button class="tab" id="tabD1" data-day="1">Day1 · 12.31 跨年夜<small>周四</small></button>
     <button class="tab" id="tabD2" data-day="2">Day2 · 1.1 元旦<small>周五</small></button>
@@ -314,6 +316,8 @@ footer{padding:18px 14px;text-align:center;font-size:11.5px;color:var(--sub)}
 /* ================= 数据区（2026-12 行程 v3） ================= */
 /* 地点表：坐标基于 viewBox 0 0 1320 1000，北在上，依高德全景+放大图核定 */
 const PLACES = {
+  home:      {name:"家（出发地）", short:"家", area:"行程外 · 出发地", x:-200, y:-200, emoji:"🏠", kind:"gate", offmap:true, what:"Day1 上午在家起床、收拾两天一夜的行李：换洗衣物、充电宝、帽子、雨伞、身份证。"},
+  baby:      {name:"宝宝那里", short:"宝宝那里", area:"行程外 · 中转", x:-200, y:-280, emoji:"💛", kind:"gate", offmap:true, what:"Day1 上午先到宝宝那里（车程约 1.5 小时），中午在那随便吃点，12:30 上车出发去赤坎（车程约 1.5 小时，14:00 左右到）。"},
   gate:      {name:"北门检票大厅·酒店群总前台", short:"北门·总前台", area:"正北入口", x:375, y:60,  emoji:"🚪", kind:"gate",  what:"办入住、核销权限、录人脸（人脸只用于进出景区大门）；返程在此叫顺风车。"},
   boatnorth: {name:"游船码头北站·碉楼码头", short:"碉楼码头", area:"北门内偏东", x:500, y:150, emoji:"⛵", kind:"boat", what:"摇橹船/游船体验（Day2 下午可选）；旁边一湘米粉、原味烧仙草。"},
   changsheng:{name:"长盛旅店·长盛餐厅", short:"长盛餐厅", area:"西北河湾·绿地长椅公园旁·荣安旅店隔壁", x:400, y:430, emoji:"🍚", kind:"food", what:"Day2 早餐（07:30–10:30 长盛餐厅）；旁边赤坎·长盛饭店、赤坎盐焗鸡。就在荣安旅店隔壁，步行约 1–2 分钟，早餐可睡到自然醒。"},
@@ -457,8 +461,8 @@ const RULES = [
   "Day2 免费碉楼路线：<b>仓东村 → 祖宅村 → 自力村门口 → 塘口天下粮仓</b>；仓东村、祖宅村免费，部分建筑仅外观或需消费入内，以现场为准。村间约 2–3 公里，打车提前约车/发单；田野带驱蚊水。"
 ];
 const CHECKLIST = {
-  "行前":["与订单核对：荣安旅店（长盛旅店隔壁，西北河湾）","确认小程序可用","带帽子","带雨伞","手机充电宝","顺风车路线确认","到店后问前台烧烤店位置（长盛一带优先）"],
-  "Day1 现场":["前台办入住录人脸","抢到火秀票","抢到红色婚礼/直上云霄票","截图预约码","旅店周边预定烧烤+水果","买奶茶","亮灯占位","火秀就位","取夜宵回房"],
+  "行前":["与订单核对：荣安旅店（长盛旅店隔壁，西北河湾）","确认小程序可用","带帽子","带雨伞","手机充电宝","顺风车路线确认","到店后问前台烧烤店位置（长盛一带优先）","Day1 行李收拾好（两天一夜）"],
+  "Day1 现场":["09:30 出门去宝宝那里","12:30 前上车出发","前台办入住录人脸","抢到火秀票","抢到红色婚礼/直上云霄票","截图预约码","到赤坎先吃一点垫肚子","旅店周边预定烧烤+水果","买奶茶","亮灯占位","火秀就位","取夜宵回房"],
   "Day2 现场":["长盛早餐","早上抢到红色婚礼票","（可选）抢到启航票","12:00 退房","两剧检票","白天拍照","北门顺风车返程","（选免费碉楼）仓东村/祖宅村/塘口","（选免费碉楼）提前约车发单"]
 };
 /* ================= 工具函数 ================= */
@@ -509,16 +513,27 @@ function buildDay1() {
   const depF = departFor(showStart, toShow.min, "front");
   const depN = departFor(showStart, toShow.min, "normal");
   const list = [];
+  list.push({ id: "d1-morning", start: toMin("08:00"), end: toMin("09:30"), place: "home", title: "起床 · 收拾东西", badges: ["opt"],
+    desc: "早上在家慢慢起床、收拾两天一夜的行李：换洗衣物、充电宝、帽子、雨伞（亮灯防泡沫雪 + 火秀前排防溅水）、身份证。09:30 前收拾好出门。" });
+  list.push({ id: "d1-baby", start: toMin("09:30"), end: toMin("11:00"), place: "baby", title: "去宝宝那里 · 车程 1.5 小时", badges: ["move", "est"],
+    desc: "去宝宝那里，路上约 <b>1 小时 30 分钟</b>：09:30 出门，11:00 到。" });
+  list.push({ id: "d1-lunch1", start: toMin("11:00"), end: toMin("12:30"), place: "baby", title: "在宝宝那里随便吃点午饭", badges: ["move"],
+    desc: "中午在宝宝那里随便吃点垫肚子，别吃太饱——到赤坎还要再吃一点。<b>12:30 前上车</b>。" });
+  list.push({ id: "d1-drive", start: toMin("12:30"), end: toMin("14:00"), place: "baby", title: "12:30 上车出发 → 赤坎 · 车程 1.5 小时", badges: ["move", "est"],
+    desc: "12:30 从宝宝那里上车出发，车程约 <b>1 小时 30 分钟</b>，14:00 左右到赤坎古镇北门。车上可以补觉、对一下预约码和票。" });
+  list.push({ id: "d1-bite", start: toMin("14:00"), end: toMin("14:45"), place: "gate", title: "到赤坎先吃一点 · 垫肚子", badges: ["opt", "est"],
+    desc: "14:00 到北门，先<b>吃一点</b>垫肚子：一湘米粉就在北门码头旁（入住前后垫肚子首选），或者先办入住、录完脸再去牛圩路小食街吃一口。别吃撑，16:30 那顿才是正经晚饭。",
+    chips: [{ p: "p-yixiang", label: "🍜 一湘米粉（北门码头旁）" }, { p: "foodstreet", label: "🍜 牛圩路小食街" }] });
   list.push({ id: "d1-checkin", start: toMin("14:50"), end: toMin("15:20"), place: "gate", title: "办入住 · 录人脸 · 小程序抢票", badges: ["move"],
     desc: "北门酒店群总前台办入住、核销权限、录人脸（人脸只用于进出景区大门）。<b>关键动作：小程序抢票</b>——组合一抢【火秀 19:20 水剧场 + 红色婚礼 16:00 银信剧场】；组合二抢【火秀 + 直上云霄 16:00 大同戏院】。<b>截图预约码</b>。接驳车/步行回荣安旅店放小包（北门→西北河湾很近，约 8 分钟估算）。",
     chips: [{ p: "hotel", label: "🏨 接驳车/步行回荣安旅店放小包" }] });
   list.push({ id: c1 ? "d1-wedding1" : "d1-soar", start: showStart, end: showStart + 30, place: showPlace, title: showName + (c1 ? "（组合一）" : "（组合二）"), badges: c1 ? ["must", "book"] : ["book"],
     walk: { from: "hotel", depF, depN, note: fmt(showStart - 30) + " 检票（前排）/ " + fmt(showStart - 10) + " 前检票（普通）；旅店在西北河湾，步行为估算" } });
-  list.push({ id: "d1-gap1", start: toMin("16:30"), end: toMin("17:32"), place: c1 ? "peace" : "tido", gap: true, title: "空档 62 分钟 · 逛吃 + 订夜宵", badges: ["fix"], fixText: "已优化：原文 70 分钟，实为 62 分钟",
-    desc: c1 ? "银信剧场 →(6min) 和平广场周边，沿途逛骑楼老街；回旅店方向顺路<b>牛圩路小食街</b>解决简晚餐（距旅店约 8min 估算）。" : "大同戏院散场就近逛<b>堤东路步行街</b>（巴黎旅店旧址/司徒卓群旧址/葵记陈皮），再往镇中心逛牛圩路小食街/老市场（估算共约 15min）。",
+  list.push({ id: "d1-gap1", start: toMin("16:30"), end: toMin("17:32"), place: c1 ? "peace" : "tido", gap: true, title: "空档 62 分钟 · 晚饭 + 订夜宵", badges: ["fix"], fixText: "已优化：原文 70 分钟，实为 62 分钟",
+    desc: (c1 ? "银信剧场 →(6min) 和平广场周边，沿途逛骑楼老街；回旅店方向顺路<b>牛圩路小食街</b>吃晚饭（距旅店约 8min 估算），坐下吃正餐可选华兴煲仔饭或羡意餐厅。" : "大同戏院散场就近逛<b>堤东路步行街</b>（巴黎旅店旧址/司徒卓群旧址/葵记陈皮），再往镇中心逛牛圩路小食街/老市场吃晚饭（估算共约 15min）。") + "<b>这顿是正经晚饭</b>：中午在宝宝那里只随便垫了一口，到赤坎又只吃了一点，晚饭别省。",
     chips: [
       { p: "market", label: "✅ 港式三点三（老市场·免预约）" }, { p: "peace", label: "✅ 街头杂技 / NPC 巡游" },
-      { p: "foodstreet", label: "🍜 简晚餐：豆腐角/牛杂/烧饼", star: 1 }, { p: "p-huaxing", label: "⭐ 华兴煲仔饭" },
+      { p: "foodstreet", label: "🍜 晚饭：豆腐角/牛杂/烧饼", star: 1 }, { p: "p-huaxing", label: "⭐ 华兴煲仔饭" }, { p: "p-meiyi", label: "⭐ 羡意餐厅（坐下吃正餐）" },
       { p: "changsheng", label: "📞 长盛一带订夜宵烧烤+水果（旅店隔壁，问前台）" }, { p: "p-moli", label: "⭐ 茉莉奶白（银信西南侧）" },
       { p: "ronganlou", label: "📷 荣安楼就在旅店旁·顺路打卡约4min" }
     ],
@@ -685,10 +700,11 @@ function nowLeadHtml(info, dayNodes) {
   const urgent = info.min >= dep && info.min < next.start;
   const w = next.walk ? walkInfo(next.walk.from, next.place) : null;
   const taxi = next.id === "d2-diaolou-pickup";
+  const carHint = next.id === "d1-drive" ? "建议 <b class=\"num\">12:30</b> 上车，车程约 1 小时 30 分钟，14:00 左右到赤坎" : (next.id === "d1-baby" ? "建议 <b class=\"num\">09:30</b> 出门，车程约 1 小时 30 分钟，11:00 到宝宝那里" : "建议 <b class=\"num\">" + fmt(dep) + "</b> 出发 → " + fmt(next.start) + " " + esc(PLACES[next.place].short));
   return '<div class="k">现在模式 · <span data-n="min">' + fmt(info.min) + '</span></div><div class="title">下一站：' + esc(next.title) + '</div>' +
     (urgent
       ? '<div class="big">该出发了！' + (w ? '步行约 ' + w.min + ' 分钟' : '') + '</div>'
-      : '<div class="big num">还有 <span data-n="left">' + left + '</span> 分钟</div><div class="desc">' + (taxi ? '建议 <b class="num">' + fmt(next.start - 20) + '</b> 前发单约车，' + fmt(next.start) + ' 出发 → 仓东村' : '建议 <b class="num">' + fmt(dep) + '</b> 出发 → ' + fmt(next.start) + ' ' + esc(PLACES[next.place].short)) + '</div>') +
+      : '<div class="big num">还有 <span data-n="left">' + left + '</span> 分钟</div><div class="desc">' + (taxi ? '建议 <b class="num">' + fmt(next.start - 20) + '</b> 前发单约车，' + fmt(next.start) + ' 出发 → 仓东村' : carHint) + '</div>') +
     (issue ? '<div class="warnline">⚠️ 当前模式冲突，已按' + (nextSeat === "front" ? "前排" : "普通座") + '计算：' + esc(issue) + '</div>' : '');
 }
 /* 拖动时判断“现在模式”落在哪个分支：分支不变只更新数字，避免每帧重建 DOM */
@@ -718,7 +734,8 @@ function renderNow() {
   const urgent = branch.branch === "urgent";
   if (!doneAll && (live || next)) {
     const target = live || next;
-    html += '<div class="acts"><button class="btn primary" id="nowLocateBtn" data-locate="' + target.id + '">📍 在地图上定位</button></div>';
+    const offTarget = PLACES[target.place] && PLACES[target.place].offmap;
+    html += '<div class="acts"><button class="btn primary" id="nowLocateBtn" data-locate="' + target.id + '">' + (offTarget ? "🧳 看这一站" : "📍 在地图上定位") + '</button></div>';
   }
   const trip = realNow();
   if (!info.preview && !doneAll) {
@@ -813,6 +830,10 @@ function applyScrub(min) {
     if (locate) {
       const target = live || next;
       if (target) locate.dataset.locate = target.id;
+      if (target) {
+        const offTarget = PLACES[target.place] && PLACES[target.place].offmap;
+        locate.textContent = offTarget ? "🧳 看这一站" : "📍 在地图上定位";
+      }
       locate.style.display = target && br.branch !== "done" ? "" : "none";
     }
     card.querySelectorAll("[data-quick]").forEach(b => {
@@ -872,7 +893,7 @@ function renderTimeline() {
     return '<div class="node ' + (n.badges.includes("must") ? "must " : "") + (n.badges.includes("opt") ? "opt " : "") + (n.gap ? "gap " : "") + (isLive ? "live " : "") + (isPast ? "past" : "") + '" id="node-' + n.id + '" data-node="' + n.id + '">' +
       '<div class="row"><div><div class="t num">' + fmt(n.start) + (n.end > n.start ? '–' + fmt(n.end) : '') + '<small>' + (state.day === 1 ? '12.31' : '1.1') + '</small></div>' +
       '<h3>' + esc(n.title) + ' ' + badges + '</h3></div>' +
-      '<button class="mapbtn" data-map="' + n.id + '" title="在地图上看">📍</button></div>' +
+      (p.offmap ? '' : '<button class="mapbtn" data-map="' + n.id + '" title="在地图上看">📍</button>') + '</div>' +
       '<button class="placetag" data-place="' + n.place + '">' + p.emoji + ' ' + esc(p.short) + '</button>' +
       (n.fixText ? '<div class="tiny" style="margin-top:4px">🔧 ' + esc(n.fixText) + '</div>' : '') +
       walkHtml +
@@ -905,9 +926,12 @@ function renderTimeline() {
 function overviewItems() {
   if (state.day === 1) {
     const arr = [
+      { label: "起床收拾", node: "d1-morning" },
+      { label: "去宝宝那里", node: "d1-baby" },
+      { label: "12:30 上车", node: "d1-drive" },
       { label: "入住录脸抢票", node: "d1-checkin" },
       { label: "16:00 " + (state.combo === 1 ? "红色婚礼" : "直上云霄"), node: state.combo === 1 ? "d1-wedding1" : "d1-soar" },
-      { label: "逛吃+订夜宵", node: "d1-gap1" }, { label: "18:00 亮灯", node: "d1-light" }, { label: "19:20 火秀", node: "d1-fire" }
+      { label: "晚饭+订夜宵", node: "d1-gap1" }, { label: "18:00 亮灯", node: "d1-light" }, { label: "19:20 火秀", node: "d1-fire" }
     ];
     if (state.guitu) arr.push({ label: "赶场归途", node: "d1-guitu" });
     arr.push({ label: state.guitu ? "取夜宵回房" : "夜景+取夜宵", node: state.guitu ? "d1-snack" : "d1-gap2" }, { label: (state.guitu ? "约21:35" : "约21:05") + " 房间夜宵", node: "d1-supper" });
@@ -1002,6 +1026,7 @@ function renderMap() {
   const diaolouIds = ["cangdong", "zuzhai", "zili", "tangkou"];
   for (const id in PLACES) {
     const p = PLACES[id];
+    if (p.offmap) continue;
     if (diaolouIds.includes(id) && !(state.day === 2 && state.diaolou)) continue;
     const g = svgEl("g", { class: "mk", "data-mk": id, transform: "translate(" + p.x + " " + p.y + ")" }, gMarkers);
     svgEl("circle", { class: "halo", r: 30, fill: "none", stroke: "var(--accent)", "stroke-width": 4 }, g);
@@ -1046,6 +1071,7 @@ function renderPois() {
 /* 导流线：quadratic bezier，控制点垂直偏移避免压住其他 marker */
 function routePath(a, b) {
   const pa = PLACES[a] || POIS.find(p => p.id === a), pb = PLACES[b] || POIS.find(p => p.id === b);
+  if (!pa || !pb || pa.offmap || pb.offmap) return null;
   const mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2;
   const dx = pb.x - pa.x, dy = pb.y - pa.y, len = Math.hypot(dx, dy) || 1;
   const off = Math.min(90, len * .22);
@@ -1062,6 +1088,7 @@ function highlight(ids) {
 function drawSegment(a, b, opts) {
   opts = opts || {};
   const rp = routePath(a, b);
+  if (!rp) return;
   svgEl("path", { d: rp.d, class: "route" + (opts.faded ? " faded" : ""), "marker-end": "url(#arrow)" }, gRoutes);
   if (opts.bubble !== false) {
     const w = walkInfo(a, b);
@@ -1077,6 +1104,7 @@ function renderRoute(from, to) { clearRoutes(); drawSegment(from, to); highlight
 function dayRoutePairs() {
   const seq = [];
   nodes.forEach(n => {
+    if (PLACES[n.place] && PLACES[n.place].offmap) return;
     if (n.route) { n.route.forEach(p => { if (seq[seq.length - 1] !== p) seq.push(p); }); }
     else if (seq[seq.length - 1] !== n.place) seq.push(n.place);
   });
@@ -1116,18 +1144,27 @@ function locateNode(id, scroll) {
   const n = nodes[idx];
   state.activeNodeId = id;
   clearRoutes();
+  if (PLACES[n.place] && PLACES[n.place].offmap) {
+    openDrawer(n.place);
+    toast("「" + PLACES[n.place].short + "」是行程外的地点，不在园区地图上");
+    return;
+  }
   if (n.route) {
     for (let i = 1; i < n.route.length; i++) drawSegment(n.route[i - 1], n.route[i], { faded: i < n.route.length - 1 });
     highlight(n.route);
   } else {
     const prev = n.walk ? n.walk.from : (idx > 0 ? nodes[idx - 1].place : null);
-    if (prev && prev !== n.place) { renderRoute(prev, n.place); } else { highlight([n.place]); }
+    if (prev && prev !== n.place && !(PLACES[prev] && PLACES[prev].offmap)) { renderRoute(prev, n.place); } else { highlight([n.place]); }
   }
   if (scroll) $("#mapWrap").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function focusPlace(pid) {
   stopPlay(); clearRoutes();
   if (PLACES[pid]) {
+    if (PLACES[pid].offmap) {
+      openDrawer(pid);
+      return;
+    }
     const w = walkInfo("hotel", pid);
     if (pid !== "hotel") drawSegment("hotel", pid);
     highlight(["hotel", pid]);
@@ -1207,15 +1244,19 @@ function openDrawer(pid) {
       html += '<div class="sec"><h4>关联演出</h4><ul>' + SHOWS[pid].map(s => '<li>' + esc(s.name) + ' · ' + esc(s.time) + ' <span class="badge ' + BADGE_TXT[s.badge][1] + '">' + BADGE_TXT[s.badge][0] + '</span>' + (s.note ? '<div class="tiny">' + esc(s.note) + '</div>' : '') + '</li>').join("") + '</ul></div>';
     }
     if (pid !== "hotel") {
-      const w = walkInfo("hotel", pid);
-      html += '<div class="sec"><h4>从荣安旅店出发</h4><p>步行约 ' + w.min + ' 分钟 ' + walkBadge(w) + '</p></div>';
+      if (!p.offmap) {
+        const w = walkInfo("hotel", pid);
+        html += '<div class="sec"><h4>从荣安旅店出发</h4><p>步行约 ' + w.min + ' 分钟 ' + walkBadge(w) + '</p></div>';
+      }
     }
     const today = nodes.filter(n => n.place === pid || (n.route || []).includes(pid));
     if (today.length) {
       html += '<div class="sec"><h4>本日行程中在此的时间点</h4>' + today.map(n => '<button class="timelink" data-jump="' + n.id + '"><b class="num">' + fmt(n.start) + '</b> ' + esc(n.title) + '</button>').join("") + '</div>';
     }
-    const relPois = POIS.filter(x => Math.hypot(x.x - p.x, x.y - p.y) < 90).slice(0, 6);
-    if (relPois.length) html += '<div class="sec"><h4>附近吃喝玩</h4><div class="chips">' + relPois.map(x => '<button class="chip ' + (x.star ? "star" : "") + '" data-rel="' + x.id + '">' + (x.star ? "⭐ " : "") + esc(x.name) + '</button>').join("") + '</div></div>';
+    if (!p.offmap) {
+      const relPois = POIS.filter(x => Math.hypot(x.x - p.x, x.y - p.y) < 90).slice(0, 6);
+      if (relPois.length) html += '<div class="sec"><h4>附近吃喝玩</h4><div class="chips">' + relPois.map(x => '<button class="chip ' + (x.star ? "star" : "") + '" data-rel="' + x.id + '">' + (x.star ? "⭐ " : "") + esc(x.name) + '</button>').join("") + '</div></div>';
+    }
   }
     const kw = encodeURIComponent("赤坎古镇" + (isPoi ? p.name : p.name.split("（")[0].split("·")[0]));
   html += '<a class="amap" href="https://uri.amap.com/search?keyword=' + kw + '&city=江门" target="_blank" rel="noopener">🗺️ 高德地图搜这里</a>';
