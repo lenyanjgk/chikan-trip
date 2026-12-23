@@ -241,6 +241,7 @@ footer{padding:18px 14px;text-align:center;font-size:11.5px;color:var(--sub)}
       <button data-seat="normal">普通座</button>
     </div>
     <button class="switch" id="guituSwitch"><span>晚上看《归途》</span><span class="knob"></span></button>
+    <button class="switch" id="diaolouSwitch"><span>Day2 免费碉楼</span><span class="knob"></span></button>
   </div>
 </div>
 
@@ -313,7 +314,11 @@ const PLACES = {
   library:   {name:"司徒氏图书馆", short:"司徒氏图书馆", area:"东侧沿江", x:1130, y:700, emoji:"📚", kind:"photo", what:"百年侨乡图书馆，Day2 看完启航顺路参观拍照。"},
   park:      {name:"赤坎人民公园", short:"人民公园", area:"正南沿河·人民桥旁", x:580, y:910, emoji:"📷", kind:"photo", what:"散步歇脚、江景。"},
   river:     {name:"潭江沿岸·S弯", short:"潭江S弯", area:"西北→东南横贯", x:600, y:480, emoji:"📷", kind:"photo", what:"日落、骑楼水面倒影、夜景散步；白天水之舞水幕秀（免预约）。"},
-  fountain:  {name:"音乐喷泉灯光秀观赏点", short:"音乐喷泉", area:"南沿河·赤子广场东", x:430, y:880, emoji:"⛲", kind:"square", what:"夜间喷泉灯光秀（免预约，场次以现场公告为准），《归途》分支前后顺路。"}
+  fountain:  {name:"音乐喷泉灯光秀观赏点", short:"音乐喷泉", area:"南沿河·赤子广场东", x:430, y:880, emoji:"⛲", kind:"square", what:"夜间喷泉灯光秀（免预约，场次以现场公告为准），《归途》分支前后顺路。"},
+  cangdong:  {name:"仓东村", short:"仓东村", area:"开平塘口片区·立园旁", x:100, y:930, emoji:"🏘️", kind:"photo", what:"免费。祠堂旁有碉楼可免费进内部参观；旁边就是收费的立园。建议作为免费碉楼路线第一站。"},
+  zuzhai:    {name:"祖宅村", short:"祖宅村", area:"开平塘口片区·自力村旁", x:155, y:930, emoji:"🏘️", kind:"photo", what:"免费。碉楼+联排庄园，部分建筑可参观；村内“祖宅旅游厕所”造型独特，曾获 2020 世界景观建筑奖。下午到傍晚光线最好。"},
+  zili:      {name:"自力村门口", short:"自力村门口", area:"开平塘口片区·自力村景区外", x:210, y:930, emoji:"🌾", kind:"photo", what:"不进 78 元景区，只到门口停车场小店：博主推荐 5 元/碗陈皮绿豆沙，陈皮味浓；饭点可吃黄鳝饭。祖宅村可步行穿田野到此。"},
+  tangkou:   {name:"塘口·天下粮仓书店", short:"天下粮仓", area:"开平塘口片区", x:265, y:930, emoji:"📚", kind:"photo", what:"天下粮仓书店：80 后“小人书”、文创手信，商业氛围浓；黄鳝煲仔饭是塘口特色。可作为免费碉楼路线收尾。"}
 };
 /* 吃喝玩点位层：吃=橙 喝=青 玩/体验=紫 古建拍照=灰金 交通=蓝；⭐=与动线强相关 */
 const POI_TYPES = {eat:{label:"吃",color:"#f59e0b"},drink:{label:"喝",color:"#22d3ee"},play:{label:"玩·体验",color:"#a78bfa"},heritage:{label:"古建·拍照",color:"#c9b37e"},transit:{label:"交通",color:"#60a5fa"},shop:{label:"伴手礼·商店",color:"#e8b34b"}};
@@ -388,7 +393,9 @@ const POIS = [
   {id:"p-palio",name:"PALIO旗舰店·遇见骑楼旅店荟",type:"shop",x:620,y:880,note:"华新桥旁"},
   {id:"p-qilieting",name:"七烈亭",type:"heritage",x:1180,y:760,note:"江畔纪念亭"},
   {id:"p-gangqin",name:"钢琴魔盒DSR琴",type:"play",x:980,y:560,note:"新民街步行街旁，互动钢琴"},
-  {id:"p-huoxiu",name:"火秀广场",type:"play",x:990,y:500,note:"火秀散场疏散/拍照缓冲区"}
+  {id:"p-huoxiu",name:"火秀广场",type:"play",x:990,y:500,note:"火秀散场疏散/拍照缓冲区"},
+  {id:"p-xinhui",name:"新会陈皮村",type:"shop",x:310,y:930,note:"回珠海顺路可停 30–40 分钟：陈皮冰淇淋、陈皮花生、陈皮蜜饯；以现场为准"},
+  {id:"p-liangqichao",name:"梁启超故居",type:"heritage",x:350,y:930,note:"新会回程顺路可选，约 20–30 分钟；感兴趣再加"}
 ];
 /* 步行时间表：A 档沿用原值；B 档估算（est:1 → UI 标「估算·以现场为准」；soft:1 → 原行程值偏乐观提示） */
 const WALKS = {
@@ -425,12 +432,13 @@ const RULES = [
   "抢前排：开场前 <b>25–30 分钟</b>抵达检票口；普通座底线：<b>至少开场前 10 分钟完成检票，再晚直接禁止入场</b>。",
   "夜宵优先<b>长盛餐厅/西北河湾一带（旅店隔壁）</b>预定，或火秀散场回程顺路在镇中心取；不要从东南/西南片区买一大堆拎回。火秀散场铛铛车排队人多，步行回荣安旅店约 18 分钟（估算）备选。",
   "不能在家提前预约剧场；<b>北门前台核销入住权限后</b>小程序才可抢票；预约截图二维码检票；人脸仅用于进出景区大门。",
-  "装备：亮灯仪式<b>戴帽子</b>（防泡沫雪）；火秀前排<b>备雨伞</b>（防溅水）；Day2 退房后小包随身。"
+  "装备：亮灯仪式<b>戴帽子</b>（防泡沫雪）；火秀前排<b>备雨伞</b>（防溅水）；Day2 退房后小包随身。",
+  "Day2 免费碉楼路线：<b>仓东村 → 祖宅村 → 自力村门口 → 塘口天下粮仓</b>；仓东村、祖宅村免费，部分建筑仅外观或需消费入内，以现场为准。村间约 2–3 公里，打车提前约车/发单；田野带驱蚊水。"
 ];
 const CHECKLIST = {
   "行前":["与订单核对：荣安旅店（长盛旅店隔壁，西北河湾）","确认小程序可用","带帽子","带雨伞","手机充电宝","顺风车路线确认","到店后问前台烧烤店位置（长盛一带优先）"],
   "Day1 现场":["前台办入住录人脸","抢到火秀票","抢到红色婚礼/直上云霄票","截图预约码","旅店周边预定烧烤+水果","买奶茶","亮灯占位","火秀就位","取夜宵回房"],
-  "Day2 现场":["长盛早餐","早上抢到红色婚礼票","（可选）抢到启航票","12:00 退房","两剧检票","白天拍照","北门顺风车返程"]
+  "Day2 现场":["长盛早餐","早上抢到红色婚礼票","（可选）抢到启航票","12:00 退房","两剧检票","白天拍照","北门顺风车返程","（选免费碉楼）仓东村/祖宅村/塘口","（选免费碉楼）提前约车发单"]
 };
 /* ================= 工具函数 ================= */
 const $ = s => document.querySelector(s);
@@ -461,6 +469,7 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 /* ================= 全局状态 ================= */
 const state = {
   combo: store.get("combo", 1), seat: store.get("seat", "front"), guitu: store.get("guitu", false),
+  diaolou: store.get("diaolou", false),
   day: store.get("day", 1), activeNodeId: null,
   theme: store.get("theme", null), poiOn: store.get("poiOn", false),
   poiTypes: store.get("poiTypes", Object.keys(POI_TYPES)).filter(t => POI_TYPES[t]),
@@ -556,6 +565,22 @@ function buildDay2() {
     chips: gapChips, warn: gapMin < 30 ? "⚠️ 两剧间隔不足 30 分钟，转场紧张，请确认场次或取舍" : null });
   list.push({ id: "d2-sail", start: sStart, end: sEnd, place: "donglu", title: "《启航》（时间可改）", badges: ["book", "fix"], fixText: "已优化：普通座 " + sDepN + " 动身（卡检票底线）", editable: "d2sail",
     walk: { from: "yinxin", depF: sDepF, depN: sDepN, note: "前排 " + fmt(sStart - 30) + " 到场 / 普通 " + fmt(sStart - 10) + " 前完成检票（无富余，别迟到）" } });
+  if (state.diaolou) {
+    const taxiAt = sEnd + 20, cangdong = taxiAt + 15, zuzhai = cangdong + 45, zili = zuzhai + 50, tangkou = zili + 25, back = tangkou + 20;
+    list.push({ id: "d2-diaolou-pickup", start: sEnd, end: taxiAt, place: "gate", title: "取小包 · 北门打车去开平碉楼", badges: ["move", "est"],
+      desc: "《启航》散场后取随身小包，走到北门叫车。<b>建议提前 20–30 分钟发单</b>：赤坎古镇北门 → 仓东村（约 15 分钟，估算）。村与村之间约 2–3 公里，打车不是自驾，最好和司机约好按点接送。", chips: [{ p: "cangdong", label: "🏘️ 仓东村（第一站）" }] });
+    list.push({ id: "d2-cangdong", start: cangdong, end: zuzhai, place: "cangdong", title: "仓东村 · 免费登碉楼", badges: ["opt", "free", "est"],
+      desc: "免费。祠堂旁有碉楼可进内部参观，旁边就是收费的立园；不买门票也能感受立园片区氛围。<b>先看仓东村，再去祖宅村</b>，顺序更顺路。", chips: [{ p: "zuzhai", label: "➡️ 下一站 祖宅村" }] });
+    list.push({ id: "d2-zuzhai", start: zuzhai, end: zili, place: "zuzhai", title: "祖宅村 · 碉楼 + 网红厕所 + 田野", badges: ["opt", "free", "est"],
+      desc: "免费。碉楼和联排庄园部分可看，村内“祖宅旅游厕所”造型独特，曾获 2020 世界景观建筑奖。下午到傍晚光线最好，适合拍照；田野蚊虫多，带驱蚊水。", chips: [{ p: "zili", label: "➡️ 下一站 自力村门口" }] });
+    list.push({ id: "d2-zili", start: zili, end: tangkou, place: "zili", title: "自力村门口 · 5 元陈皮绿豆沙", badges: ["opt", "est"],
+      desc: "不进 78 元景区，只到门口停车场小店歇脚：博主推荐 5 元/碗陈皮绿豆沙，陈皮味浓；饭点可吃黄鳝饭。<b>祖宅村 ↔ 自力村门口可步行穿田野</b>，不要在这里吃偏贵的柴火煲仔饭。", chips: [{ p: "tangkou", label: "➡️ 下一站 塘口天下粮仓" }] });
+    list.push({ id: "d2-tangkou", start: tangkou, end: back, place: "tangkou", title: "塘口 · 天下粮仓书店", badges: ["opt", "est"], warn: tangkou > toMin("17:25") ? "⚠️ 当前《启航》散场太晚：塘口 " + fmt(tangkou) + " 才到，赶不上 17:45 返程。请把《启航》改早或关闭免费碉楼路线。" : null,
+      desc: "塘口天下粮仓书店：80 后“小人书”、文创手信，商业氛围浓，室内不怕天黑。黄鳝煲仔饭是塘口特色，可在这里吃；<b>17:45 左右上车返程</b>。" });
+    list.push({ id: "d2-return", start: toMin("17:45"), end: toMin("18:00"), place: "tangkou", title: "塘口上车 · 返程珠海", badges: ["move"],
+      desc: "17:45 左右在塘口上车回珠海。建议提前和司机约好上车点；<b>想加新会陈皮村</b>可中途停 30–40 分钟，尝陈皮冰淇淋、买陈皮花生，约 20:30 到家。", chips: [{ p: "p-xinhui", label: "🍊 可选：新会陈皮村" }, { p: "p-liangqichao", label: "📚 可选：梁启超故居" }] });
+    return list;
+  } else {
   list.push({ id: "d2-photo", start: sEnd, end: sEnd + 70, place: "library", title: "白天拍照主线", badges: ["opt"],
     desc: "司徒氏图书馆（就在东路剧场旁）、潭江 S 弯、和平广场/婚礼堂/发明电灯公司旧址白天拍照；<b>荣安楼就在荣安旅店旁</b>，银信湖 + 粤韵戏台 + 岭南文化广场都在旅店周边，出门即拍。",
     chips: [{ p: "library", label: "📚 司徒氏图书馆" }, { p: "river", label: "📷 潭江S弯" }, { p: "peace", label: "⛲ 婚礼堂/电灯公司旧址" }, { p: "ronganlou", label: "📷 荣安楼（旅店旁）" }, { p: "yinxinhu", label: "📷 银信湖·粤韵戏台" }],
@@ -569,6 +594,7 @@ function buildDay2() {
       { p: "modeng", label: "🎭 摩登时代（余票追加）" }, { p: "boatnorth", label: "⛵ 摇橹船" }, { p: "station", label: "🚋 铛铛车" },
       { p: "p-diaoloucoffee", label: "☕ 碉楼咖啡" }, { p: "p-aolai", label: "☕ 澳莱咖啡" }, { p: "p-ruixing", label: "☕ 瑞幸" }
     ] });
+  }
   list.push({ id: "d2-return", start: toMin("17:30"), end: toMin("18:00"), place: "gate", title: "北门叫顺风车返程", badges: ["move"],
     desc: "游玩结束步行到北门（荣安旅店→北门约 8 分钟估算，很近），叫顺风车：<b>赤坎古镇北门 → 君林水岸B1 → 珠海莲花山小区西区</b>。",
     walk: { from: "hotel", depF: "17:20", depN: "17:20", single: true, label: "预留" } });
@@ -641,10 +667,11 @@ function renderNow() {
     const left = dep - info.min;
     urgent = info.min >= dep && info.min < next.start;
     const w = next.walk ? walkInfo(next.walk.from, next.place) : null;
+    const taxi = next.id === "d2-diaolou-pickup";
     html = '<div class="k">现在模式 · ' + fmt(info.min) + '</div><div class="title">下一站：' + esc(next.title) + '</div>' +
       (urgent
         ? '<div class="big">该出发了！' + (w ? '步行约 ' + w.min + ' 分钟' : '') + '</div>'
-        : '<div class="big num">还有 ' + left + ' 分钟</div><div class="desc">建议 <b class="num">' + fmt(dep) + '</b> 出发 → ' + fmt(next.start) + ' ' + esc(PLACES[next.place].short) + '</div>') +
+        : '<div class="big num">还有 ' + left + ' 分钟</div><div class="desc">' + (taxi ? '建议 <b class="num">' + fmt(next.start - 20) + '</b> 前发单约车，' + fmt(next.start) + ' 出发 → 仓东村' : '建议 <b class="num">' + fmt(dep) + '</b> 出发 → ' + fmt(next.start) + ' ' + esc(PLACES[next.place].short)) + '</div>') +
       (issue ? '<div class="warnline">⚠️ 当前模式冲突，已按' + (nextSeat === "front" ? "前排" : "普通座") + '计算：' + esc(issue) + '</div>' : '');
   } else {
     html = '<div class="k">现在模式</div><div class="title">今日行程完成 🎉</div>';
@@ -657,7 +684,7 @@ function renderNow() {
   if (!info.preview && !doneAll) {
     const quick = trip.day === 1
       ? [{ p: "d1-light", label: "🔥 18:00 亮灯", at: toMin("18:00"), node: "d1-light" }, { p: "d1-fire", label: "🎆 19:20 火秀", at: toMin("19:20"), node: "d1-fire" }, { p: "d1-supper", label: "🍢 夜宵回房", at: toMin("21:00"), node: "d1-supper" }]
-      : [{ p: "d2-wedding2", label: "🎭 " + state.d2wedding + " 红色婚礼", at: toMin(state.d2wedding), node: "d2-wedding2" }, { p: "d2-sail", label: "⛵ " + state.d2sail + " 启航", at: toMin(state.d2sail), node: "d2-sail" }, { p: "d2-return", label: "🚗 17:30 返程", at: toMin("17:30"), node: "d2-return" }];
+      : [{ p: "d2-wedding2", label: "🎭 " + state.d2wedding + " 红色婚礼", at: toMin(state.d2wedding), node: "d2-wedding2" }, { p: "d2-sail", label: "⛵ " + state.d2sail + " 启航", at: toMin(state.d2sail), node: "d2-sail" }, { p: "d2-return", label: "🚗 " + (state.diaolou ? "17:45" : "17:30") + " 返程", at: toMin(state.diaolou ? "17:45" : "17:30"), node: "d2-return" }];
     html += '<div class="quick">' + quick.map(q => '<button class="btn" data-quick="' + q.p + '" data-quick-node="' + q.node + '">' + esc(q.label) + (info.min >= q.at ? ' ✓' : '') + '</button>').join("") + '</div>';
   }
   if (info.preview) {
@@ -752,11 +779,18 @@ function overviewItems() {
     arr.push({ label: state.guitu ? "取夜宵回房" : "夜景+取夜宵", node: state.guitu ? "d1-snack" : "d1-gap2" }, { label: (state.guitu ? "约21:35" : "约21:05") + " 房间夜宵", node: "d1-supper" });
     return arr;
   }
-  return [
+  const arr = [
     { label: "早餐（隔壁长盛）", node: "d2-breakfast" }, { label: "早上抢票", node: "d2-book" }, { label: "12:00 退房", node: "d2-checkout" }, { label: "快速午饭", node: "d2-lunch" },
     { label: state.d2wedding + " 红色婚礼", node: "d2-wedding2" }, { label: state.d2sail + " 启航", node: "d2-sail" },
-    { label: "拍照闲逛", node: "d2-photo" }, { label: "下午自由空档", node: "d2-free" }, { label: "北门顺风车", node: "d2-return" }
+    state.diaolou
+      ? { label: "免费碉楼 · 仓东村", node: "d2-cangdong" }
+      : { label: "拍照闲逛", node: "d2-photo" },
+    state.diaolou
+      ? { label: "祖宅村 · 塘口", node: "d2-zuzhai" }
+      : { label: "下午自由空档", node: "d2-free" },
+    { label: state.diaolou ? "塘口返程" : "北门顺风车", node: "d2-return" }
   ];
+  return arr;
 }
 function renderOverview() {
   const info = nowInfo();
@@ -821,7 +855,7 @@ function renderMap() {
       svgEl("rect", { x: bx + i * 26, y: by + j * 20, width: 20, height: 14, rx: 2, fill: "var(--sub)", opacity: .18 }, gBase);
   });
   /* 区域小字 */
-  [["西北河湾", 430, 320], ["西南·圩地街", 330, 680], ["东南·堤东路", 830, 940], ["江北岸", 900, 430], ["潭 江", 810, 470]].forEach(([t, x, y]) =>
+  [["西北河湾", 430, 320], ["西南·圩地街", 330, 680], ["东南·堤东路", 830, 940], ["江北岸", 900, 430], ["潭 江", 810, 470], ["开平碉楼·塘口片区（示意）", 185, 970]].forEach(([t, x, y]) =>
     svgEl("text", { x, y, "font-size": 17, fill: "var(--sub)", opacity: .75, "letter-spacing": 3 }, gBase).textContent = t);
   svgEl("text", { x: 1308, y: 988, "text-anchor": "end", "font-size": 15, fill: "var(--sub)" }, gBase).textContent = "示意地图 · 依真实方位绘制 · 非精确比例";
   svgEl("text", { x: 1290, y: 40, "text-anchor": "end", "font-size": 20, fill: "var(--sub)" }, gBase).textContent = "↑ 北";
@@ -831,8 +865,10 @@ function renderMap() {
   gBubbles = svgEl("g", {}, gViewport);
   /* 主点位 */
   const kindColor = k => k === "theater" ? "var(--accent)" : k === "hotel" ? "var(--gold)" : k === "square" ? "var(--green)" : k === "photo" ? "var(--blue)" : k === "food" ? "#f59e0b" : "var(--sub)";
+  const diaolouIds = ["cangdong", "zuzhai", "zili", "tangkou"];
   for (const id in PLACES) {
     const p = PLACES[id];
+    if (diaolouIds.includes(id) && !(state.day === 2 && state.diaolou)) continue;
     const g = svgEl("g", { class: "mk", "data-mk": id, transform: "translate(" + p.x + " " + p.y + ")" }, gMarkers);
     svgEl("circle", { class: "halo", r: 30, fill: "none", stroke: "var(--accent)", "stroke-width": 4 }, g);
     if (id === "hotel") {
@@ -844,7 +880,7 @@ function renderMap() {
       svgEl("text", { "text-anchor": "middle", y: 7, "font-size": 18 }, g).textContent = p.emoji;
     }
     /* 标签防重叠：默认右侧，特殊点位错位摆放 */
-    const off = { gate: [0, -28, "middle"], boatnorth: [24, 6, "start"], changsheng: [24, -8, "start"], ronganlou: [0, -28, "middle"], yinxinhu: [24, 20, "start"], modeng: [0, -28, "middle"], market: [-34, -24, "end"], hotel: [-24, 8, "end"], foodstreet: [24, -6, "start"], station: [0, -28, "middle"], yinxin: [0, 36, "middle"], water: [0, -28, "middle"], donglu: [24, 6, "start"], peace: [24, 6, "start"], lion: [-24, 6, "end"], chizi: [0, 36, "middle"], datong: [0, 36, "middle"], tido: [0, 36, "middle"], library: [0, 36, "middle"], park: [0, 36, "middle"], river: [48, 24, "start"], fountain: [24, 20, "start"] }[id] || [24, 6, "start"];
+    const off = { gate: [0, -28, "middle"], boatnorth: [24, 6, "start"], changsheng: [24, -8, "start"], ronganlou: [0, -28, "middle"], yinxinhu: [24, 20, "start"], modeng: [0, -28, "middle"], market: [-34, -24, "end"], hotel: [-24, 8, "end"], foodstreet: [24, -6, "start"], station: [0, -28, "middle"], yinxin: [0, 36, "middle"], water: [0, -28, "middle"], donglu: [24, 6, "start"], peace: [24, 6, "start"], lion: [-24, 6, "end"], chizi: [0, 36, "middle"], datong: [0, 36, "middle"], tido: [0, 36, "middle"], library: [0, 36, "middle"], park: [0, 36, "middle"], river: [48, 24, "start"], fountain: [24, 20, "start"], cangdong: [0, -28, "middle"], zuzhai: [0, -28, "middle"], zili: [0, -28, "middle"], tangkou: [0, -28, "middle"] }[id] || [24, 6, "start"];
     const label = svgEl("text", { x: off[0], y: off[1], "text-anchor": off[2], "font-size": 17, "font-weight": 700, fill: "var(--ink)", stroke: "var(--card2)", "stroke-width": 4, "paint-order": "stroke" }, g);
     label.textContent = p.short;
     g.addEventListener("click", e => { e.stopPropagation(); openDrawer(id); });
@@ -1104,6 +1140,8 @@ function syncControls() {
   document.querySelectorAll("#seatSeg button").forEach(b => b.classList.toggle("on", b.dataset.seat === state.seat));
   $("#guituSwitch").classList.toggle("on", state.guitu);
   $("#guituSwitch").style.display = state.day === 1 ? "" : "none";
+  $("#diaolouSwitch").classList.toggle("on", state.diaolou);
+  $("#diaolouSwitch").style.display = state.day === 2 ? "" : "none";
   $("#poiBtn").classList.toggle("on", state.poiOn);
   $("#poiChips").classList.toggle("show", state.poiOn);
   document.documentElement.dataset.theme = state.theme || (state.day === 1 ? "night" : "day");
@@ -1112,12 +1150,13 @@ function syncControls() {
 }
 function setState(patch, msg) {
   Object.assign(state, patch);
-  ["combo", "seat", "guitu", "day", "theme", "poiOn", "poiTypes"].forEach(k => store.set(k, state[k]));
+  ["combo", "seat", "guitu", "diaolou", "day", "theme", "poiOn", "poiTypes"].forEach(k => store.set(k, state[k]));
   stopPlay();
   $("#playBtn").style.display = ""; $("#replayBtn").style.display = "none"; $("#clearBtn").style.display = "none";
   rebuildNodes();
   syncControls();
   renderTimeline(); renderOverview(); renderNow();
+  renderMap();
   clearRoutes();
   if (state.activeNodeId && nodes.some(n => n.id === state.activeNodeId)) locateNode(state.activeNodeId, false);
   else highlight([]);
@@ -1136,6 +1175,7 @@ function bindControls() {
     setState({ seat: b.dataset.seat }, b.dataset.seat === "front" ? "抢前排：开场前 25–30 分钟到检票口（火秀需 18:35 离开亮灯）" : "普通座：至少开场前 10 分钟完成检票，再晚禁止入场");
   }));
   $("#guituSwitch").addEventListener("click", () => setState({ guitu: !state.guitu, activeNodeId: null }, !state.guitu ? "已插入《归途》：19:47 立即动身，回房顺延至约 21:35" : "已移除《归途》分支，恢复默认夜宵动线"));
+  $("#diaolouSwitch").addEventListener("click", () => setState({ diaolou: !state.diaolou, activeNodeId: null }, !state.diaolou ? "已开启 Day2 免费碉楼路线：启航散场后打车去仓东村，17:45 左右从塘口返程" : "已关闭免费碉楼路线，恢复赤坎下午自由活动"));
   $("#themeBtn").addEventListener("click", () => { const cur = document.documentElement.dataset.theme; setState({ theme: cur === "night" ? "day" : "night" }); });
   $("#poiBtn").addEventListener("click", () => { state.poiOn = !state.poiOn; store.set("poiOn", state.poiOn); syncControls(); renderPois(); });
   $("#poiChips").innerHTML = '<label class="poistar"><input type="checkbox" id="poiStarOnly" checked>只看行程推荐</label>' + Object.keys(POI_TYPES).map(t => '<button class="poichip" data-pt="' + t + '" style="border-color:' + POI_TYPES[t].color + '">' + POI_TYPES[t].label + '</button>').join("") + '<button class="poilistbtn" id="poiListBtn">☰ 点位清单</button>' + '<span class="poinote">点开「吃喝玩」后可按类型筛选；星标为与行程强相关的店</span>';
