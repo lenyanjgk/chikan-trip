@@ -26,22 +26,26 @@
 :root{
   --bg:#1a1626; --card:#262138; --card2:#2e2844; --ink:#f2ecdf; --sub:#a99fc0;
   --accent:#ff6b4a; --gold:#e8b34b; --green:#4ade80; --blue:#60a5fa; --river:#2c4a6e;
-  --line:#3b3355; --shadow:0 6px 24px rgba(0,0,0,.35); --warn:#fbbf24;
+  --line:#3b3355; --shadow:0 10px 32px rgba(8,5,18,.32); --warn:#fbbf24;
+  --surface:rgba(255,255,255,.035); --focus:0 0 0 3px rgba(255,107,74,.28);
 }
 html[data-theme="day"]{
   --bg:#faf6ef; --card:#ffffff; --card2:#f3ecdd; --ink:#3d3428; --sub:#8a7d68;
   --accent:#d94f2b; --gold:#b07f1e; --green:#1e9e50; --blue:#2563eb; --river:#9db8d2;
-  --line:#e4dac6; --shadow:0 6px 20px rgba(90,70,40,.14); --warn:#b45309;
+  --line:#e4dac6; --shadow:0 10px 28px rgba(90,70,40,.12); --warn:#b45309;
+  --surface:rgba(255,255,255,.6); --focus:0 0 0 3px rgba(217,79,43,.18);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+button:focus-visible,.chip:focus-visible,.placetag:focus-visible{outline:2px solid var(--accent);outline-offset:3px;box-shadow:var(--focus)}
+button:active{transform:scale(.98)}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 .wrap{max-width:1280px;margin:0 auto;padding:0 12px}
 /* ===== 顶栏 ===== */
 header.hero{position:relative;overflow:hidden;padding:18px 14px 10px;background:linear-gradient(180deg,var(--card) 0%,var(--bg) 100%)}
-.hero h1{font-size:21px;letter-spacing:1px}
+.hero h1{font-size:23px;letter-spacing:1.5px;line-height:1.25}
 .hero .sub{color:var(--sub);font-size:13px;margin-top:2px}
 .skyline{position:absolute;right:0;top:0;height:64px;opacity:.5;pointer-events:none}
 .spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0;animation:spark 2.6s linear infinite;pointer-events:none}
@@ -49,23 +53,23 @@ header.hero{position:relative;overflow:hidden;padding:18px 14px 10px;background:
 .tabs{display:flex;gap:8px;margin-top:12px}
 .tab{flex:1;min-height:44px;border-radius:12px;background:var(--card2);color:var(--sub);font-weight:600;border:1px solid var(--line)}
 .tab small{font-size:11px;font-weight:400;opacity:.8;margin-left:4px}
-.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 6px 16px rgba(255,107,74,.22)}
 .themeBtn{position:absolute;top:14px;right:12px;min-width:44px;min-height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:18px}
 /* ===== 控制条 ===== */
 .controls{position:sticky;top:0;z-index:40;background:var(--bg);padding:8px 12px 6px;border-bottom:1px solid var(--line)}
 .ctlrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:11px;overflow:hidden}
-.seg button{min-height:40px;padding:0 10px;font-size:13px;color:var(--sub);white-space:nowrap}
+.seg button{min-height:42px;padding:0 11px;font-size:13px;color:var(--sub);white-space:nowrap;transition:background .18s ease,color .18s ease}
 .seg button.on{background:var(--accent);color:#fff;font-weight:700}
 .seg.disabled{opacity:.42;pointer-events:none}
-.switch{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:11px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--sub)}
+.switch{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border-radius:11px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--sub);transition:border-color .18s ease,color .18s ease}
 .switch .knob{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative;transition:background .2s}
 .switch .knob::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
 .switch.on{color:var(--ink);border-color:var(--blue)}
 .switch.on .knob{background:var(--blue)}
 .switch.on .knob::after{left:16px}
 /* ===== 现在卡片 ===== */
-.now{margin:12px;border-radius:16px;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.now{margin:12px 0;border-radius:18px;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);box-shadow:var(--shadow);padding:16px 16px 14px}
 .now .k{font-size:12px;color:var(--sub);letter-spacing:2px}
 .now .title{font-size:18px;font-weight:800;margin:4px 0}
 .now .big{font-size:26px;font-weight:800;color:var(--gold)}
@@ -76,12 +80,29 @@ header.hero{position:relative;overflow:hidden;padding:18px 14px 10px;background:
 .now .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .btn{min-height:44px;padding:0 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.simbox{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-.simbox label{font-size:12px;color:var(--sub)}
-.simbox input[type=range]{width:100%;height:36px;accent-color:var(--accent)}
-.simbox .simrow{display:flex;align-items:center;gap:8px}
-.simbox .simrow input[type=range]{flex:1;min-width:0}
-.simbox .simval{min-width:46px;text-align:right;font-weight:700;color:var(--accent)}
+.simbox{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.simbox label{font-size:12px;color:var(--sub);letter-spacing:.2px}
+.simbox .simrow{display:flex;align-items:center;gap:8px;margin-top:4px}
+.simbox .simval{min-width:52px;text-align:right;font-weight:800;font-size:16px;color:var(--accent);letter-spacing:.4px}
+.timepad{flex:1;min-width:0;position:relative;padding:2px 0 14px;--p:.5}
+.timepad input[type=range]{display:block;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;accent-color:var(--accent);cursor:grab;touch-action:pan-y}
+.timepad input[type=range]:active{cursor:grabbing}
+.timepad input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0%,var(--gold) calc(14px + (100% - 28px) * var(--p,.5)),var(--line) calc(14px + (100% - 28px) * var(--p,.5)))}
+.timepad input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0%,var(--gold) calc(14px + (100% - 28px) * var(--p,.5)),var(--line) calc(14px + (100% - 28px) * var(--p,.5)))}
+.timepad input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--card);border:4px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 5px rgba(255,107,74,.12);transition:transform .16s ease,box-shadow .16s ease}
+.timepad input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:4px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.timepad input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16);box-shadow:0 5px 18px rgba(0,0,0,.4),0 0 0 9px rgba(255,107,74,.16)}
+.timepad input[type=range]:focus-visible{outline:none}
+.timepad input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--accent)}
+.timepad .ticks{position:absolute;left:14px;right:14px;bottom:0;display:flex;justify-content:space-between;font-size:10px;color:var(--sub);pointer-events:none;opacity:.8}
+.timepad .ticks span::before{content:"";display:block;width:1px;height:4px;background:var(--line);margin:0 auto 2px}
+.timepad .ticks span:first-child::before,.timepad .ticks span:last-child::before{background:var(--sub)}
+.timepad .pulse{position:absolute;top:24px;left:calc(14px + (100% - 28px) * var(--p,.5));width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:1px solid var(--accent);opacity:0;pointer-events:none}
+.timepad input[type=range]:active + .pulse{animation:padPulse .8s ease-out infinite}
+@keyframes padPulse{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.15);opacity:0}}
+.simstep{display:flex;align-items:center;gap:6px;margin-top:2px}
+.simstep button{min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--sub);font-size:12px;font-weight:600;flex:none}
+.simstep button:active{background:var(--card);color:var(--ink)}
 /* ===== 布局 ===== */
 .layout{display:block}
 .col-left{padding:0 12px}
@@ -642,61 +663,101 @@ function nodeAdvice(n) {
   if (n.id === "d2-sail" && state.seat === "normal") return { warn: "普通座卡在 " + fmt(toMin(state.d2sail) - 10) + " 检票底线（开场前 10 分钟），没有富余；晚 1 分钟可能进不去。" };
   return {};
 }
+function nowLeadHtml(info, dayNodes) {
+  const doneAll = (info.day === 1 && info.min >= 22 * 60) || (info.day === 2 && info.min >= toMin("18:00"));
+  const live = dayNodes.find(n => info.min >= n.start && info.min < n.end && n.end > n.start);
+  const next = dayNodes.find(n => n.start > info.min);
+  if (doneAll) {
+    return '<div class="k">现在模式</div><div class="title">今日行程完成 🎉</div><div class="desc">好好休息，明天继续～</div>';
+  }
+  if (live) {
+    return '<div class="k">现在模式 · <span data-n="min">' + fmt(info.min) + '</span></div><div class="title">正在进行：' + esc(live.title) + '</div>' +
+      '<div class="desc">📍 ' + esc(PLACES[live.place].short) + ' · ' + fmt(live.start) + '–' + fmt(live.end) + (next ? ' ｜ 下一站 ' + esc(next.title) + ' ' + fmt(next.start) : '') + '</div>';
+  }
+  if (!next) return '<div class="k">现在模式</div><div class="title">今日行程完成 🎉</div>';
+  const issue = seatIssue(next, state.seat);
+  const nextSeat = issue ? recommendSeat(next) : state.seat;
+  if (issue && !nextSeat) {
+    return '<div class="k">现在模式 · <span data-n="min">' + fmt(info.min) + '</span></div><div class="title">下一站：' + esc(next.title) + '</div><div class="warnline">⚠️ ' + esc(issue) + '。当前场次两种座位都赶不上，请在时间轴改晚场次。</div>';
+  }
+  const dep = next.walk ? toMin((nextSeat || state.seat) === "front" ? next.walk.depF : next.walk.depN) : next.start;
+  const left = dep - info.min;
+  const urgent = info.min >= dep && info.min < next.start;
+  const w = next.walk ? walkInfo(next.walk.from, next.place) : null;
+  const taxi = next.id === "d2-diaolou-pickup";
+  return '<div class="k">现在模式 · <span data-n="min">' + fmt(info.min) + '</span></div><div class="title">下一站：' + esc(next.title) + '</div>' +
+    (urgent
+      ? '<div class="big">该出发了！' + (w ? '步行约 ' + w.min + ' 分钟' : '') + '</div>'
+      : '<div class="big num">还有 <span data-n="left">' + left + '</span> 分钟</div><div class="desc">' + (taxi ? '建议 <b class="num">' + fmt(next.start - 20) + '</b> 前发单约车，' + fmt(next.start) + ' 出发 → 仓东村' : '建议 <b class="num">' + fmt(dep) + '</b> 出发 → ' + fmt(next.start) + ' ' + esc(PLACES[next.place].short)) + '</div>') +
+    (issue ? '<div class="warnline">⚠️ 当前模式冲突，已按' + (nextSeat === "front" ? "前排" : "普通座") + '计算：' + esc(issue) + '</div>' : '');
+}
+/* 拖动时判断“现在模式”落在哪个分支：分支不变只更新数字，避免每帧重建 DOM */
+function nowBranch(info, dayNodes) {
+  const doneAll = (info.day === 1 && info.min >= 22 * 60) || (info.day === 2 && info.min >= toMin("18:00"));
+  const live = dayNodes.find(n => info.min >= n.start && info.min < n.end && n.end > n.start);
+  const next = dayNodes.find(n => n.start > info.min);
+  if (doneAll) return { branch: "done", key: "done", dep: 0 };
+  if (live) return { branch: "live", key: "live:" + live.id, dep: 0 };
+  if (!next) return { branch: "done", key: "done", dep: 0 };
+  const issue = seatIssue(next, state.seat);
+  const nextSeat = issue ? recommendSeat(next) : state.seat;
+  if (issue && !nextSeat) return { branch: "conflict", key: "conflict:" + next.id, dep: 0 };
+  const dep = next.walk ? toMin((nextSeat || state.seat) === "front" ? next.walk.depF : next.walk.depN) : next.start;
+  const urgent = info.min >= dep && info.min < next.start;
+  return { branch: urgent ? "urgent" : "next", key: (urgent ? "urgent:" : "next:") + next.id, dep };
+}
 function renderNow() {
   const info = nowInfo();
   const card = $("#nowCard");
   const dayNodes = info.day === state.day ? nodes : (info.day === 1 ? buildDay1() : buildDay2());
-  let html = "";
-  const doneAll = (info.day === 1 && info.min >= 22 * 60) || (info.day === 2 && info.min >= toMin("18:00"));
+  const branch = nowBranch(info, dayNodes);
+  const doneAll = branch.branch === "done";
   const live = dayNodes.find(n => info.min >= n.start && info.min < n.end && n.end > n.start);
   const next = dayNodes.find(n => n.start > info.min);
-  let urgent = false;
-  if (doneAll) {
-    html = '<div class="k">现在模式</div><div class="title">今日行程完成 🎉</div><div class="desc">好好休息，明天继续～</div>';
-  } else if (live) {
-    html = '<div class="k">现在模式 · ' + fmt(info.min) + '</div><div class="title">正在进行：' + esc(live.title) + '</div>' +
-      '<div class="desc">📍 ' + esc(PLACES[live.place].short) + ' · ' + fmt(live.start) + '–' + fmt(live.end) + (next ? ' ｜ 下一站 ' + esc(next.title) + ' ' + fmt(next.start) : '') + '</div>';
-  } else if (next) {
-    const issue = seatIssue(next, state.seat);
-    const nextSeat = issue ? recommendSeat(next) : state.seat;
-    if (issue && !nextSeat) {
-      html = '<div class="k">现在模式 · ' + fmt(info.min) + '</div><div class="title">下一站：' + esc(next.title) + '</div><div class="warnline">⚠️ ' + esc(issue) + '。当前场次两种座位都赶不上，请在时间轴改晚场次。</div>';
-      card.classList.remove("urgent"); card.innerHTML = html; return;
-    }
-    const dep = next.walk ? toMin((nextSeat || state.seat) === "front" ? next.walk.depF : next.walk.depN) : next.start;
-    const left = dep - info.min;
-    urgent = info.min >= dep && info.min < next.start;
-    const w = next.walk ? walkInfo(next.walk.from, next.place) : null;
-    const taxi = next.id === "d2-diaolou-pickup";
-    html = '<div class="k">现在模式 · ' + fmt(info.min) + '</div><div class="title">下一站：' + esc(next.title) + '</div>' +
-      (urgent
-        ? '<div class="big">该出发了！' + (w ? '步行约 ' + w.min + ' 分钟' : '') + '</div>'
-        : '<div class="big num">还有 ' + left + ' 分钟</div><div class="desc">' + (taxi ? '建议 <b class="num">' + fmt(next.start - 20) + '</b> 前发单约车，' + fmt(next.start) + ' 出发 → 仓东村' : '建议 <b class="num">' + fmt(dep) + '</b> 出发 → ' + fmt(next.start) + ' ' + esc(PLACES[next.place].short)) + '</div>') +
-      (issue ? '<div class="warnline">⚠️ 当前模式冲突，已按' + (nextSeat === "front" ? "前排" : "普通座") + '计算：' + esc(issue) + '</div>' : '');
-  } else {
-    html = '<div class="k">现在模式</div><div class="title">今日行程完成 🎉</div>';
-  }
+  let html = '<div class="nowLive" data-branch="' + branch.key + '">' + nowLeadHtml(info, dayNodes) + '</div>';
+  const urgent = branch.branch === "urgent";
   if (!doneAll && (live || next)) {
     const target = live || next;
-    html += '<div class="acts"><button class="btn primary" data-locate="' + target.id + '">📍 在地图上定位</button></div>';
+    html += '<div class="acts"><button class="btn primary" id="nowLocateBtn" data-locate="' + target.id + '">📍 在地图上定位</button></div>';
   }
   const trip = realNow();
   if (!info.preview && !doneAll) {
     const quick = trip.day === 1
       ? [{ p: "d1-light", label: "🔥 18:00 亮灯", at: toMin("18:00"), node: "d1-light" }, { p: "d1-fire", label: "🎆 19:20 火秀", at: toMin("19:20"), node: "d1-fire" }, { p: "d1-supper", label: "🍢 夜宵回房", at: toMin("21:00"), node: "d1-supper" }]
       : [{ p: "d2-wedding2", label: "🎭 " + state.d2wedding + " 红色婚礼", at: toMin(state.d2wedding), node: "d2-wedding2" }, { p: "d2-sail", label: "⛵ " + state.d2sail + " 启航", at: toMin(state.d2sail), node: "d2-sail" }, { p: "d2-return", label: "🚗 " + (state.diaolou ? "17:45" : "17:30") + " 返程", at: toMin(state.diaolou ? "17:45" : "17:30"), node: "d2-return" }];
-    html += '<div class="quick">' + quick.map(q => '<button class="btn" data-quick="' + q.p + '" data-quick-node="' + q.node + '">' + esc(q.label) + (info.min >= q.at ? ' ✓' : '') + '</button>').join("") + '</div>';
+    html += '<div class="quick">' + quick.map(q => '<button class="btn" data-quick="' + q.p + '" data-quick-node="' + q.node + '" data-quick-at="' + q.at + '" data-quick-label="' + esc(q.label) + '">' + esc(q.label) + (info.min >= q.at ? ' ✓' : '') + '</button>').join("") + '</div>';
   }
   if (info.preview) {
     const otherTripDay = realNow().day && realNow().day !== state.day;
     html += '<div class="simbox"><label>🧪 ' + (otherTripDay ? '正在预览另一天' : '行前预览模式（今天不是行程日）') + ' · 模拟 Day' + info.day + ' <b class="num">' + fmt(info.min) + '</b></label>' +
       '<div class="acts" style="margin-top:4px"><button class="btn" data-simday="1">模拟 Day1</button><button class="btn" data-simday="2">模拟 Day2</button></div>' +
-      '<div class="simrow"><input type="range" id="simRange" min="360" max="1439" step="5" value="' + Math.round(info.min) + '"><span class="simval num" id="simVal">' + fmt(info.min) + '</span></div></div>';
+      '<div class="simrow"><div class="timepad" id="timePad" style="--p:' + ((info.min - 360) / (1439 - 360)).toFixed(4) + '"><input type="range" id="simRange" min="360" max="1439" step="5" value="' + Math.round(info.min) + '" aria-label="模拟时间" aria-valuetext="' + fmt(info.min) + '"><span class="pulse"></span><div class="ticks" aria-hidden="true"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div><span class="simval num" id="simVal">' + fmt(info.min) + '</span></div>' +
+      '<div class="simstep"><button type="button" data-simstep="-15">− 15 分钟</button><button type="button" data-simstep="15">+ 15 分钟</button><span class="tiny">可拖动，也可点按微调</span></div></div>';
   }
   card.classList.toggle("urgent", urgent);
   card.innerHTML = html;
   const range = $("#simRange");
-  if (range) range.addEventListener("input", () => { state.simMin = +range.value; store.set("simMin", state.simMin); $("#simVal").textContent = fmt(state.simMin); renderNow(); renderTimeline(); renderOverview(); });
+  if (range) {
+    range.addEventListener("pointerdown", markScrubbing);
+    range.addEventListener("pointerup", () => { clearTimeout(scrubIdle); scrubIdle = setTimeout(() => { isScrubbing = false; }, 250); });
+    range.addEventListener("pointercancel", () => { clearTimeout(scrubIdle); isScrubbing = false; });
+    range.addEventListener("blur", () => { clearTimeout(scrubIdle); isScrubbing = false; });
+    range.addEventListener("input", () => { markScrubbing(); scrubTime(range); });
+    range.addEventListener("change", () => {
+      const min = +range.value;
+      if (scrubRaf) { cancelAnimationFrame(scrubRaf); scrubRaf = 0; }
+      clearTimeout(scrubIdle);
+      isScrubbing = false;
+      applyScrub(min);
+      store.set("simMin", min);
+    });
+  }
+  card.querySelectorAll("[data-simstep]").forEach(b => b.addEventListener("click", () => {
+    const cur = $("#simRange") ? +$("#simRange").value : state.simMin;
+    state.simMin = Math.max(360, Math.min(1439, cur + (+b.dataset.simstep)));
+    store.set("simMin", state.simMin);
+    applyScrub(state.simMin);
+  }));
   card.querySelectorAll("[data-simday]").forEach(b => b.addEventListener("click", () => setState({ day: +b.dataset.simday, activeNodeId: null })));
   card.querySelectorAll("[data-locate]").forEach(b => b.addEventListener("click", () => locateNode(b.dataset.locate, true)));
   card.querySelectorAll("[data-quick]").forEach(b => b.addEventListener("click", () => {
@@ -704,6 +765,79 @@ function renderNow() {
     if (target && target.walk && target.walk.from !== target.place) renderRoute(target.walk.from, target.place);
     locateNode(b.dataset.quickNode, true);
   }));
+}
+/* 拖拽时间时只做局部更新：避免整段时间轴/卡片重建造成卡顿 */
+let scrubRaf = 0;
+let isScrubbing = false;
+let scrubIdle = 0;
+function markScrubbing() {
+  isScrubbing = true;
+  clearTimeout(scrubIdle);
+  scrubIdle = setTimeout(() => { isScrubbing = false; }, 1500);
+}
+function applyScrub(min) {
+  state.simMin = min;
+  const pad = $("#timePad");
+  if (pad) pad.style.setProperty("--p", ((min - 360) / (1439 - 360)).toFixed(4));
+  const val = $("#simVal");
+  if (val) val.textContent = fmt(min);
+  const range = $("#simRange");
+  if (range) {
+    range.setAttribute("aria-valuetext", fmt(min));
+    if (document.activeElement !== range && +range.value !== min) range.value = min;
+  }
+  const card = $("#nowCard");
+  const label = card && card.querySelector(".simbox label");
+  if (label) {
+    const strong = label.querySelector("b");
+    if (strong) strong.textContent = fmt(min);
+  }
+  const info = nowInfo();
+  const br = nowBranch(info, nodes);
+  const current = card && card.querySelector(".nowLive");
+  if (current) {
+    if (current.dataset.branch !== br.key) {
+      current.innerHTML = nowLeadHtml(info, nodes);
+      current.dataset.branch = br.key;
+    } else {
+      current.querySelectorAll('[data-n="min"]').forEach(el => { el.textContent = fmt(info.min); });
+      const leftEl = current.querySelector('[data-n="left"]');
+      if (leftEl) leftEl.textContent = String(br.dep - info.min);
+    }
+  }
+  if (card) {
+    const live = nodes.find(n => info.min >= n.start && info.min < n.end && n.end > n.start);
+    const next = nodes.find(n => n.start > info.min);
+    card.classList.toggle("urgent", br.branch === "urgent");
+    const locate = $("#nowLocateBtn");
+    if (locate) {
+      const target = live || next;
+      if (target) locate.dataset.locate = target.id;
+      locate.style.display = target && br.branch !== "done" ? "" : "none";
+    }
+    card.querySelectorAll("[data-quick]").forEach(b => {
+      b.textContent = b.dataset.quickLabel + (info.min >= +b.dataset.quickAt ? " ✓" : "");
+    });
+  }
+  nodes.forEach(n => {
+    const el = document.getElementById("node-" + n.id);
+    if (!el) return;
+    el.classList.toggle("live", info.day === state.day && info.min >= n.start && info.min < n.end && n.end > n.start);
+    el.classList.toggle("past", info.day === state.day && info.min >= n.end);
+    const done = el.querySelector(".donechk");
+    if (done) done.style.display = info.day === state.day && info.min >= n.end ? "" : "none";
+  });
+  document.querySelectorAll("#overview [data-ov]").forEach(b => {
+    const n = nodes.find(x => x.id === b.dataset.ov);
+    if (!n) return;
+    b.classList.toggle("on", info.day === state.day && info.min >= n.start && info.min < Math.max(n.end, n.start + 1));
+    b.classList.toggle("done", info.day === state.day && info.min >= n.end);
+  });
+}
+function scrubTime(range) {
+  const min = +range.value;
+  if (scrubRaf) cancelAnimationFrame(scrubRaf);
+  scrubRaf = requestAnimationFrame(() => { scrubRaf = 0; applyScrub(min); });
 }
 /* ================= 时间轴渲染 ================= */
 const BADGE_TXT = { must: ["必看", "b-must"], book: ["需预约", "b-book"], free: ["免预约", "b-free"], opt: ["可选", "b-opt"], move: ["转场", "b-move"], est: ["估算", "b-est"], fix: ["已优化", "b-fix"], delay: ["顺延", "b-opt"] };
@@ -747,7 +881,7 @@ function renderTimeline() {
       (advice.warn ? '<div class="warnline">' + esc(advice.warn) + '</div>' : '') +
       (n.warn ? '<div class="warnline">' + esc(n.warn) + '</div>' : '') +
       (chips ? '<div class="chips">' + chips + '</div>' : '') + edit +
-      (isPast ? '<label class="donechk"><input type="checkbox" data-done="' + doneKey + '" ' + (done[doneKey] ? "checked" : "") + '> 已完成</label>' : '') +
+      '<label class="donechk" style="display:' + (isPast ? "" : "none") + '"><input type="checkbox" data-done="' + doneKey + '" ' + (done[doneKey] ? "checked" : "") + '> 已完成</label>' +
       '</div>';
   }).join("");
   tl.querySelectorAll("[data-map]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); locateNode(b.dataset.map, true); }));
@@ -1149,6 +1283,9 @@ function syncControls() {
   document.querySelector('meta[name=theme-color]').setAttribute("content", document.documentElement.dataset.theme === "night" ? "#1a1626" : "#faf6ef");
 }
 function setState(patch, msg) {
+  if (scrubRaf) { cancelAnimationFrame(scrubRaf); scrubRaf = 0; }
+  clearTimeout(scrubIdle);
+  isScrubbing = false;
   Object.assign(state, patch);
   ["combo", "seat", "guitu", "diaolou", "day", "theme", "poiOn", "poiTypes"].forEach(k => store.set(k, state[k]));
   stopPlay();
@@ -1218,6 +1355,7 @@ function init() {
   syncControls(); renderTimeline(); renderOverview(); renderNow();
   /* 每 30s 刷新现在模式与进行中高亮 */
   setInterval(() => {
+    if (isScrubbing) return;
     renderNow(); renderOverview();
     const info = nowInfo();
     document.querySelectorAll(".node").forEach(el => {
