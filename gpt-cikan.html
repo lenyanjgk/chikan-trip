@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <!--
   赤坎古镇跨年两日游 · 交互式行程地图
-  生成日期：2026-12-23
+  生成日期：2026-12-23（同日修订：大本营按用户确认为荣安旅店·长盛旅店隔壁·西北河湾）
   数据版本：2026-12 行程 v3 · 高德全景+放大图核定方位 + 官方攻略核实美食
   已应用第七节修正清单：
     ① Day1 空档以 16:30–17:32（62 分钟）为准；
     ② 火秀转场：抢前排 18:35 提前离开亮灯（估 13min 过桥，约 18:48 到）；普通座 18:50 出发约 19:03 到、19:10 前检票；
-    ③ Day2 午饭改为 12:00–12:20 快速午饭，12:22（前排）/12:32（普通）出发；
+    ③ Day2 午饭改为退房后快速午饭（用户修订后 12:00–12:30 小食街），吃完直接去银信；
     ④ Day2 启航普通座 13:40 从银信动身、13:50 到东路检票（无富余）；前排 13:30 散场即走；
-    ⑤ 《归途》分支：水剧场→赤子广场估 15min，20:05 前后到，约 21:35–21:45 回房（比默认晚约 45 分钟）；
+    ⑤ 《归途》分支：水剧场→赤子广场估 15min，20:05 前后到，约 21:30–21:40 回房（用户修订后旅店在西北河湾，回程更近）；
     ⑥ 地理硬伤：大同戏院在东南角（旅店→大同估 15min，组合二出发提前 5 分钟）；醒狮/赤子在西南；
-       水剧场↔赤子约 15min；大同↔老市场约 12min（空档改走堤东路）；夜宵改旅店周边；店名以订单为准（永安旅店）；
+       水剧场↔赤子约 15min；大同↔老市场约 12min（空档改走堤东路）；夜宵改旅店周边；
+       【2026-12-23 用户修订】住宿为荣安旅店（长盛旅店隔壁，西北河湾），非 v3 提示词假定的镇中永安旅店；
+       相关步行时间/出发时间已按新位置重算并标「估算」，早点名/夜宵取货点改长盛餐厅一带；
     ⑦ v3 放大图核实：荣安楼在西北河湾（估 10min，Day1 降级可选支线）；美食功能由牛圩路小食街承载（旅店正北 2min）；
        长盛早餐步行按 10min 预留；有树有屋咖啡在景区外不排入；摩登剧场剧目《摩登时代》；室内剧「每日最多 2 场」与跨年夜特殊限制并列展示。
 -->
@@ -208,7 +210,7 @@ footer{padding:18px 14px;text-align:center;font-size:11.5px;color:var(--sub)}
   <div id="sparks"></div>
   <button class="themeBtn" id="themeBtn" title="切换日/夜模式">🌙</button>
   <h1>赤坎跨年 · 12.31–1.1</h1>
-  <div class="sub">开平·赤坎华侨古镇 · 情侣两日 · 大本营：永安旅店<span class="tiny">（行程称荣安旅店，以订单为准）</span></div>
+  <div class="sub">开平·赤坎华侨古镇 · 情侣两日 · 大本营：荣安旅店<span class="tiny">（长盛旅店隔壁 · 西北河湾）</span></div>
   <div class="tabs">
     <button class="tab" id="tabD1" data-day="1">Day1 · 12.31 跨年夜</button>
     <button class="tab" id="tabD2" data-day="2">Day2 · 1.1 元旦</button>
@@ -279,13 +281,13 @@ footer{padding:18px 14px;text-align:center;font-size:11.5px;color:var(--sub)}
 const PLACES = {
   gate:      {name:"北门检票大厅·酒店群总前台", short:"北门·总前台", area:"正北入口", x:375, y:60,  emoji:"🚪", kind:"gate",  what:"办入住、核销权限、录人脸（人脸只用于进出景区大门）；返程在此叫顺风车。"},
   boatnorth: {name:"游船码头北站·碉楼码头", short:"碉楼码头", area:"北门内偏东", x:500, y:150, emoji:"⛵", kind:"boat", what:"摇橹船/游船体验（Day2 下午可选）；旁边一湘米粉、原味烧仙草。"},
-  changsheng:{name:"长盛旅店·长盛餐厅", short:"长盛餐厅", area:"西北河湾·绿地长椅公园旁", x:400, y:430, emoji:"🍚", kind:"food", what:"Day2 早餐（07:30–10:30 长盛餐厅）；旁边赤坎·长盛饭店、赤坎盐焗鸡。与永安旅店隔河湾绕行，步行约 8–10 分钟。"},
+  changsheng:{name:"长盛旅店·长盛餐厅", short:"长盛餐厅", area:"西北河湾·绿地长椅公园旁·荣安旅店隔壁", x:400, y:430, emoji:"🍚", kind:"food", what:"Day2 早餐（07:30–10:30 长盛餐厅）；旁边赤坎·长盛饭店、赤坎盐焗鸡。就在荣安旅店隔壁，步行约 1–2 分钟，早餐可睡到自然醒。"},
   ronganlou: {name:"荣安楼（行程拍照机位）", short:"荣安楼", area:"西北河湾·启元桥旁·银信湖西", x:560, y:350, emoji:"📷", kind:"photo", what:"楼下打卡；行程称「楼顶拍照」，楼顶是否开放以现场为准。", pending:"楼顶开放待现场确认"},
   yinxinhu:  {name:"银信湖·岭南文化广场·粤韵戏台", short:"银信湖·粤韵戏台", area:"西北河湾内", x:620, y:420, emoji:"📷", kind:"photo", what:"湖景散步、粤韵戏台（免预约戏曲表演参考点）、岭南文化广场闲逛。"},
   modeng:    {name:"赤坎·摩登剧场", short:"摩登剧场", area:"中北部", x:690, y:365, emoji:"🎭", kind:"theater", what:"《摩登时代》剧场（行程未排场次，小程序有余票可追加）。"},
   market:    {name:"赤坎老市场旧址", short:"老市场", area:"中部·潭江北岸", x:640, y:500, emoji:"🍜", kind:"food", what:"免预约《港式三点三》、小吃文创；金墟酒店旁；游客中心码头/车船售票处在北侧。"},
-  hotel:     {name:"永安旅店（行程称荣安旅店，以订单为准）", short:"永安旅店", area:"镇中·南阳桥东·拾忆百货北", x:555, y:620, emoji:"🏨", kind:"hotel", what:"住宿大本营；放小包、整理/享用夜宵；12:00 退房后小包随身（人脸权限至 18:00）。"},
-  foodstreet:{name:"牛圩路小食街", short:"牛圩路小食街", area:"永安旅店正北", x:545, y:560, emoji:"🍜", kind:"food", what:"豆腐角、牛杂、恩平烧饼、小吃聚集；Day1 简晚餐 + Day2 快速午饭主战场（行程「美食街」实际所在）。"},
+  hotel:     {name:"荣安旅店（大本营）", short:"荣安旅店", area:"西北河湾·长盛旅店隔壁", x:370, y:465, emoji:"🏨", kind:"hotel", what:"住宿大本营（长盛旅店隔壁）；放小包、整理/享用夜宵；12:00 退房后小包随身（人脸权限至 18:00）。注意：与西北河湾的拍照点「荣安楼」不是同一处。距镇中心剧场群约 15–20 分钟步行（估算），出发时间已按此重算。"},
+  foodstreet:{name:"牛圩路小食街", short:"牛圩路小食街", area:"镇中心·南阳桥北", x:545, y:560, emoji:"🍜", kind:"food", what:"豆腐角、牛杂、恩平烧饼、小吃聚集；Day1 简晚餐 + Day2 快速午饭主战场（行程「美食街」实际所在）。距荣安旅店约 8 分钟（估算）。"},
   station:   {name:"站前广场·铛铛车赤坎镇站", short:"站前广场", area:"中心偏东", x:755, y:575, emoji:"🚋", kind:"transit", what:"铛铛车站点（镇站/南站两个站）、集合地标；赤坎邮局可寄明信片。"},
   yinxin:    {name:"银信剧场", short:"银信剧场", area:"中东部·新民街步行街旁", x:910, y:595, emoji:"🎭", kind:"theater", what:"《红色婚礼》Day1 16:00–16:30 / Day2 13:00–13:30（需入园预约）；野人先生冰淇淋就在旁边。"},
   water:     {name:"赤坎·水剧场", short:"水剧场", area:"中东·潭江北岸·火秀广场旁", x:1030, y:530, emoji:"🎭", kind:"theater", what:"《火秀》打铁花 19:20–19:47（必看·节假日需预约；前排备雨伞防溅水）；散场就近火秀广场。"},
@@ -323,8 +325,8 @@ const POIS = [
   {id:"p-longhui",name:"隆汇广信四季·良方花胶燕窝糖水",type:"drink",x:505,y:555,note:"华兴旁"},
   {id:"p-dabaitu",name:"大白兔",type:"eat",x:500,y:520,note:"牛圩路北口，零食/奶糖"},
   {id:"p-chabaidao",name:"茶百道",type:"drink",x:560,y:565,note:"牛圩路小食街内"},
-  {id:"p-tangtang",name:"糖糖印记·岭南冰室",type:"drink",x:540,y:585,note:"旅店西北，冰室/糖水"},
-  {id:"p-enping",name:"恩平烧饼",type:"eat",star:1,x:620,y:600,note:"旅店东侧，本地特色伴手礼"},
+  {id:"p-tangtang",name:"糖糖印记·岭南冰室",type:"drink",x:540,y:585,note:"牛圩路南口，冰室/糖水"},
+  {id:"p-enping",name:"恩平烧饼",type:"eat",star:1,x:620,y:600,note:"南阳桥东北，本地特色伴手礼"},
   {id:"p-hanbaowang",name:"汉堡王",type:"eat",x:800,y:610,note:"忆汐酒店东，赶时间兜底"},
   {id:"p-aomen",name:"澳门红八茶餐厅",type:"eat",x:790,y:640,note:"和平广场东北"},
   {id:"p-dongfa",name:"东发面馆(赤坎景区店)",type:"eat",x:680,y:660,note:"婚礼堂东、和平广场西北"},
@@ -332,7 +334,7 @@ const POIS = [
   {id:"p-meitang",name:"美堂羡意厅",type:"eat",x:690,y:730,note:"和平鸽栖息点旁"},
   {id:"p-meiyi",name:"赤坎·羡意餐厅",type:"eat",star:1,x:660,y:745,note:"和平广场西南，Day2 午饭备选"},
   {id:"p-niwei",name:"镇濠泥鸡非遗文创馆",type:"play",x:820,y:715,note:"泥鸡手作体验，情侣备选"},
-  {id:"p-shiyi",name:"拾忆百货",type:"play",x:545,y:650,note:"旅店正南，应急补给"},
+  {id:"p-shiyi",name:"拾忆百货",type:"play",x:545,y:650,note:"南阳桥东，应急补给"},
   {id:"p-xianrenzhang",name:"仙人掌旅店",type:"heritage",x:540,y:680,note:"南阳桥东参照点"},
   {id:"p-xude",name:"圩地德餐厅",type:"eat",x:470,y:640,note:"圩地酒店旁"},
   {id:"p-nanyuan",name:"南园餐厅",type:"eat",x:480,y:730,note:"醒狮广场南"},
@@ -377,11 +379,12 @@ const POIS = [
 ];
 /* 步行时间表：A 档沿用原值；B 档估算（est:1 → UI 标「估算·以现场为准」；soft:1 → 原行程值偏乐观提示） */
 const WALKS = {
-  "hotel|yinxin":{min:8,soft:1}, "donglu|hotel":{min:10,soft:1}, "hotel|peace":{min:8,soft:1},
-  "hotel|lion":{min:6}, "hotel|market":{min:7}, "foodstreet|hotel":{min:2},
+  /* 大本营已确认为荣安旅店（西北河湾，长盛隔壁），以下旅店相关均按新位置估算 */
+  "hotel|yinxin":{min:18,est:1}, "donglu|hotel":{min:20,est:1}, "hotel|peace":{min:13,est:1},
+  "hotel|lion":{min:10,est:1}, "hotel|market":{min:5,est:1}, "foodstreet|hotel":{min:8,est:1},
   "peace|yinxin":{min:6,soft:1}, "donglu|yinxin":{min:10},
-  "datong|hotel":{min:15,est:1}, "hotel|water":{min:13,est:1}, "peace|water":{min:13,est:1},
-  "chizi|hotel":{min:13,est:1}, "hotel|ronganlou":{min:10,est:1}, "changsheng|hotel":{min:10,est:1},
+  "datong|hotel":{min:20,est:1}, "hotel|water":{min:18,est:1}, "peace|water":{min:13,est:1},
+  "chizi|hotel":{min:12,est:1}, "hotel|ronganlou":{min:4,est:1}, "changsheng|hotel":{min:2},
   "chizi|water":{min:15,est:1}, "datong|market":{min:12,est:1}
 };
 /* 演出参考数据（用于地点抽屉） */
@@ -401,12 +404,12 @@ const RULES = [
   "Day2 剧场场次为参考，一切以小程序 <b>1 月 1 日当日显示</b>为准（时间轴卡片可直接改时间，出发时间自动重算）。",
   "12-31 跨年夜室内剧限<b>每人 1 个四大剧场名额</b>；火秀独立预约不占名额。官方常规口径为「《直上云霄》《启航》《摩登时代》《红色婚礼》室内剧场每日最多可预约 2 场」——跨年夜特殊限制以小程序当日显示为准。",
   "抢前排：开场前 <b>25–30 分钟</b>抵达检票口；普通座底线：<b>至少开场前 10 分钟完成检票，再晚直接禁止入场</b>。",
-  "夜宵优先<b>旅店周边（镇中心/南阳桥一带）</b>店铺，不要从东南/西南片区买一大堆拎回；火秀散场铛铛车排队人多，步行回酒店约 11–13 分钟备选。",
+  "夜宵优先<b>长盛餐厅/西北河湾一带（旅店隔壁）</b>预定，或火秀散场回程顺路在镇中心取；不要从东南/西南片区买一大堆拎回。火秀散场铛铛车排队人多，步行回荣安旅店约 18 分钟（估算）备选。",
   "不能在家提前预约剧场；<b>北门前台核销入住权限后</b>小程序才可抢票；预约截图二维码检票；人脸仅用于进出景区大门。",
   "装备：亮灯仪式<b>戴帽子</b>（防泡沫雪）；火秀前排<b>备雨伞</b>（防溅水）；Day2 退房后小包随身。"
 ];
 const CHECKLIST = {
-  "行前":["订好旅店并与订单核对店名（地图显示永安旅店）","确认小程序可用","带帽子","带雨伞","手机充电宝","顺风车路线确认","到店后问前台烧烤店位置"],
+  "行前":["与订单核对：荣安旅店（长盛旅店隔壁，西北河湾）","确认小程序可用","带帽子","带雨伞","手机充电宝","顺风车路线确认","到店后问前台烧烤店位置（长盛一带优先）"],
   "Day1 现场":["前台办入住录人脸","抢到火秀票","抢到红色婚礼/直上云霄票","截图预约码","旅店周边预定烧烤+水果","买奶茶","亮灯占位","火秀就位","取夜宵回房"],
   "Day2 现场":["长盛早餐","早上抢到红色婚礼票","（可选）抢到启航票","12:00 退房","两剧检票","白天拍照","北门顺风车返程"]
 };
@@ -449,24 +452,25 @@ function buildDay1() {
   const c1 = state.combo === 1, front = state.seat === "front";
   const showPlace = c1 ? "yinxin" : "datong";
   const showName = c1 ? "《红色婚礼》" : "《直上云霄》";
-  const depF = c1 ? "15:22" : "15:15", depN = c1 ? "15:42" : "15:35";
+  /* 荣安旅店在西北河湾：到银信估 18min、到大同估 20min，出发时间相应提前 */
+  const depF = c1 ? "15:12" : "15:10", depN = c1 ? "15:32" : "15:30";
   const list = [];
   list.push({ id: "d1-checkin", start: toMin("14:50"), end: toMin("15:20"), place: "gate", title: "办入住 · 录人脸 · 小程序抢票", badges: ["move"],
-    desc: "北门酒店群总前台办入住、核销权限、录人脸（人脸只用于进出景区大门）。<b>关键动作：小程序抢票</b>——组合一抢【火秀 19:20 水剧场 + 红色婚礼 16:00 银信剧场】；组合二抢【火秀 + 直上云霄 16:00 大同戏院】。<b>截图预约码</b>。接驳车回永安旅店放小包（北门→旅店纵穿全镇）。",
-    chips: [{ p: "hotel", label: "🏨 接驳车回永安旅店放小包" }] });
+    desc: "北门酒店群总前台办入住、核销权限、录人脸（人脸只用于进出景区大门）。<b>关键动作：小程序抢票</b>——组合一抢【火秀 19:20 水剧场 + 红色婚礼 16:00 银信剧场】；组合二抢【火秀 + 直上云霄 16:00 大同戏院】。<b>截图预约码</b>。接驳车/步行回荣安旅店放小包（北门→西北河湾很近，约 8 分钟估算）。",
+    chips: [{ p: "hotel", label: "🏨 接驳车/步行回荣安旅店放小包" }] });
   list.push({ id: c1 ? "d1-wedding1" : "d1-soar", start: toMin("16:00"), end: toMin("16:30"), place: showPlace, title: showName + (c1 ? "（组合一）" : "（组合二）"), badges: c1 ? ["must", "book"] : ["book"],
-    walk: { from: "hotel", depF, depN, note: "15:30 检票（前排）/ 15:50 前检票（普通）" + (c1 ? "" : "；步行 15min 为估算") } });
+    walk: { from: "hotel", depF, depN, note: "15:30 检票（前排）/ 15:50 前检票（普通）；旅店在西北河湾，步行为估算" } });
   list.push({ id: "d1-gap1", start: toMin("16:30"), end: toMin("17:32"), place: c1 ? "peace" : "tido", gap: true, title: "空档 62 分钟 · 逛吃 + 订夜宵", badges: ["fix"], fixText: "已优化：原文 70 分钟，实为 62 分钟",
-    desc: c1 ? "银信剧场 →(6min) 和平广场周边，沿途逛骑楼老街；回旅店方向顺路<b>牛圩路小食街</b>解决简晚餐。" : "大同戏院散场就近逛<b>堤东路步行街</b>（巴黎旅店旧址/司徒卓群旧址/葵记陈皮），再往镇中心逛牛圩路小食街/老市场（估算共约 15min）。",
+    desc: c1 ? "银信剧场 →(6min) 和平广场周边，沿途逛骑楼老街；回旅店方向顺路<b>牛圩路小食街</b>解决简晚餐（距旅店约 8min 估算）。" : "大同戏院散场就近逛<b>堤东路步行街</b>（巴黎旅店旧址/司徒卓群旧址/葵记陈皮），再往镇中心逛牛圩路小食街/老市场（估算共约 15min）。",
     chips: [
       { p: "market", label: "✅ 港式三点三（老市场·免预约）" }, { p: "peace", label: "✅ 街头杂技 / NPC 巡游" },
       { p: "foodstreet", label: "🍜 简晚餐：豆腐角/牛杂/烧饼", star: 1 }, { p: "p-huaxing", label: "⭐ 华兴煲仔饭" },
-      { p: "hotel", label: "📞 旅店周边订夜宵烧烤+水果（问前台）" }, { p: "p-moli", label: "⭐ 茉莉奶白（银信西南侧）" },
-      { p: "ronganlou", label: "📷 荣安楼支线·来回约20min·时间紧可放弃" }
+      { p: "changsheng", label: "📞 长盛一带订夜宵烧烤+水果（旅店隔壁，问前台）" }, { p: "p-moli", label: "⭐ 茉莉奶白（银信西南侧）" },
+      { p: "ronganlou", label: "📷 荣安楼就在旅店旁·顺路打卡约4min" }
     ],
     route: c1 ? ["yinxin", "peace", "foodstreet", "hotel"] : ["datong", "tido", "foodstreet", "hotel"] });
   list.push({ id: "d1-light-move", start: toMin("17:32"), end: toMin("17:40"), place: "peace", title: "出发占位 · 和平广场", badges: ["move"],
-    desc: "17:32 出发，步行 8min 到和平广场占位。<b>戴帽子防泡沫雪</b>。", walk: { from: "hotel", depF: "17:32", depN: "17:32", single: true } });
+    desc: "<b>17:32 从旅店出发</b>（估算步行 13min），约 17:45 到和平广场，距 18:00 开场约 15 分钟占位。<b>戴帽子防泡沫雪</b>。", walk: { from: "hotel", depF: "17:32", depN: "17:32", single: true } });
   list.push({ id: "d1-light", start: toMin("18:00"), end: toMin("18:50"), place: "peace", title: "NPC 亮灯仪式", badges: ["must", "free"],
     desc: "18:00–18:50 和平广场，必看·免预约。", warn: "🔥 抢火秀前排需 18:35 提前离场（提前 15 分钟）" });
   list.push({ id: "d1-fire-move", start: front ? toMin("18:35") : toMin("18:50"), end: front ? toMin("18:48") : toMin("19:03"), place: "water", title: "转场水剧场" + (front ? "（提前离场抢前排）" : "（亮灯结束后出发）"), badges: ["move", "fix", "est"], fixText: "已优化：过桥估 13min",
@@ -480,16 +484,16 @@ function buildDay1() {
       walk: { from: "water", depF: "19:47", depN: "19:47", single: true } });
     list.push({ id: "d1-guitu", start: toMin("20:20"), end: toMin("21:00"), place: "chizi", title: "《归途》（可选分支）", badges: ["opt", "free"],
       desc: "20:20–21:00 赤子广场，免预约。旁边音乐喷泉灯光秀可顺路瞄一眼。", chips: [{ p: "fountain", label: "⛲ 音乐喷泉（顺路）" }, { p: "p-baozairong", label: "⭐ 煲仔荣（前后顺路）" }] });
-    list.push({ id: "d1-supper", start: toMin("21:00"), end: toMin("21:45"), place: "hotel", title: "取夜宵 · 回房享用", badges: ["move", "delay"], delayText: "顺延约 45 分钟",
-      desc: "21:00 散场 → 取夜宵（约 20min）→ 步行回旅店（约 13min）→ <b>约 21:35–21:45 回房</b>。烧烤+水果+奶茶。",
-      warn: "回程比默认分支晚约 45 分钟", walk: { from: "chizi", depF: "21:20", depN: "21:20", single: true, label: "取夜宵后" } });
+    list.push({ id: "d1-supper", start: toMin("21:00"), end: toMin("21:40"), place: "hotel", title: "取夜宵 · 回房享用", badges: ["move", "delay"], delayText: "顺延约 35 分钟",
+      desc: "21:00 散场 → 顺路取夜宵（西南/回程沿线，约 15min）→ 步行回荣安旅店（估算 12min，赤子在西南、离西北河湾旅店不远）→ <b>约 21:30–21:40 回房</b>。烧烤+水果+奶茶。",
+      warn: "回程比默认分支晚约 35 分钟", walk: { from: "chizi", depF: "21:15", depN: "21:15", single: true, label: "取夜宵后" } });
   } else {
     list.push({ id: "d1-gap2", start: toMin("19:47"), end: toMin("21:00"), place: "hotel", gap: true, title: "空档 73 分钟 · 夜景 + 取夜宵", badges: [],
-      desc: "19:47–20:10 火秀散场疏散，就近潭江北岸/堤东路方向拍夜景骑楼倒影（跨年人多稍等疏散）；20:10–20:35 往镇中心旅店方向走，<b>取预定烧烤水果、茉莉奶白买奶茶</b>（避免放凉）；20:35–20:48 回永安旅店二选一：铛铛车（排队过长直接步行）或步行约 13min 石板路；20:48–21:00 房间整理夜宵。",
-      chips: [{ p: "river", label: "📷 潭江夜景倒影" }, { p: "p-moli", label: "⭐ 茉莉奶白买奶茶" }, { p: "station", label: "🚋 铛铛车（队长就步行）" }, { p: "hotel", label: "🏨 步行约13min回旅店" }],
+      desc: "19:47–20:10 火秀散场疏散，就近潭江北岸/堤东路方向拍夜景骑楼倒影（跨年人多稍等疏散）；20:10–20:35 往镇中心方向走，<b>茉莉奶白买奶茶、顺路取预定烧烤水果</b>（避免放凉；夜宵也可提前订在长盛一带）；20:35–20:55 回荣安旅店二选一：铛铛车（排队过长直接步行）或步行约 18min（估算）；20:55–21:05 房间整理夜宵。",
+      chips: [{ p: "river", label: "📷 潭江夜景倒影" }, { p: "p-moli", label: "⭐ 茉莉奶白买奶茶" }, { p: "station", label: "🚋 铛铛车（队长就步行）" }, { p: "hotel", label: "🏨 步行约18min回旅店（估算）" }],
       route: ["water", "river", "hotel"] });
-    list.push({ id: "d1-supper", start: toMin("21:00"), end: toMin("22:00"), place: "hotel", title: "房间夜宵 · 跨年 🎆", badges: ["opt"],
-      desc: "21:00 之后：永安旅店房间夜宵（烧烤+水果+奶茶），一起跨年。" });
+    list.push({ id: "d1-supper", start: toMin("21:05"), end: toMin("22:00"), place: "hotel", title: "房间夜宵 · 跨年 🎆", badges: ["opt"],
+      desc: "约 21:05 起：荣安旅店房间夜宵（烧烤+水果+奶茶），一起跨年。" });
   }
   return list;
 }
@@ -497,23 +501,23 @@ function buildDay2() {
   const front = state.seat === "front";
   const wStart = toMin(state.d2wedding), sStart = toMin(state.d2sail);
   const wEnd = wStart + 30, sEnd = sStart + 50;
-  const wDepF = fmt(wStart - 38), wDepN = fmt(wStart - 28);   /* 前排步行8+候场30；普通步行8+检票底线10+余量10 */
+  const wDepF = fmt(wStart - 48), wDepN = fmt(wStart - 28);   /* 荣安旅店→银信估18min：前排18+候场30；普通18+检票底线10 */
   const sDepF = fmt(wEnd), sDepN = fmt(sStart - 20);          /* 前排散场即走(步行10)；普通卡前10min检票底线 */
   const gapMin = sStart - wEnd;
   const list = [];
   list.push({ id: "d2-breakfast", start: toMin("07:30"), end: toMin("10:30"), place: "changsheng", title: "长盛餐厅早餐", badges: ["opt", "est"],
-    desc: "07:30–10:30 长盛旅店·长盛餐厅，可睡懒觉晚到。步行估算约 10 分钟（隔河湾绕行，原「紧邻」偏乐观）。",
-    walk: { from: "hotel", depF: "07:20", depN: "07:20", single: true, label: "参考" } });
+    desc: "07:30–10:30 长盛旅店·长盛餐厅，<b>就在荣安旅店隔壁</b>，步行 1–2 分钟，可睡懒觉晚到。",
+    walk: { from: "hotel", depF: "07:28", depN: "07:28", single: true, label: "参考" } });
   list.push({ id: "d2-book", start: toMin("08:30"), end: toMin("10:30"), place: "changsheng", title: "早餐后立即：小程序抢票", badges: ["book"],
     desc: "<b>第一优先级《红色婚礼》</b>参考 13:00–13:30 银信剧场；<b>第二优先级《启航》</b>参考 14:00–14:50 东路剧场。⚠️不能提前预约 Day2 剧目，只能当天早上抢；场次为参考，一切以小程序当日显示为准。下方两剧卡片可改时间，出发时间自动重算。" });
   list.push({ id: "d2-checkout", start: toMin("12:00"), end: toMin("12:00"), place: "hotel", title: "12:00 退房", badges: ["move"],
-    desc: "永安旅店退房，<b>小包随身带</b>（人脸权限有效期至 18:00，退房后依旧可刷脸入园）。" });
-  list.push({ id: "d2-lunch", start: toMin("12:00"), end: toMin("12:20"), place: "foodstreet", title: "快速午饭 12:00–12:20", badges: ["fix"], fixText: "已优化：午饭前置压缩窗口",
-    desc: "牛圩路小食街快速午饭（旅店正北 2 分钟：豆腐角/牛杂/烧饼）；坐下吃正餐则选羡意餐厅或华兴煲仔饭。<b>若午饭拖延，按普通座时间出发并提示</b>。",
+    desc: "荣安旅店退房，<b>小包随身带</b>（人脸权限有效期至 18:00，退房后依旧可刷脸入园）。" });
+  list.push({ id: "d2-lunch", start: toMin("12:00"), end: toMin("12:30"), place: "foodstreet", title: "快速午饭 12:00–12:30", badges: ["fix"], fixText: "已优化：退房即去小食街，吃完直接去银信",
+    desc: "退房后步行约 8 分钟（估算）到牛圩路小食街快速午饭（豆腐角/牛杂/烧饼）；坐下吃正餐则选羡意餐厅或华兴煲仔饭。<b>吃完从小食街直接去银信剧场（约 10 分钟估算），不用折回旅店</b>。",
     chips: [{ p: "foodstreet", label: "🍜 牛圩路小食街" }, { p: "p-meiyi", label: "⭐ 羡意餐厅（正餐备选）" }, { p: "p-huaxing", label: "⭐ 华兴煲仔饭" }],
     walk: { from: "hotel", depF: "12:00", depN: "12:00", single: true } });
   list.push({ id: "d2-wedding2", start: wStart, end: wEnd, place: "yinxin", title: "《红色婚礼》（时间可改）", badges: ["book"], editable: "d2wedding",
-    walk: { from: "hotel", depF: wDepF, depN: wDepN, note: "前排 " + fmt(wStart - 30) + " 检票 / 普通 " + fmt(wStart - 10) + " 前完成检票" } });
+    walk: { from: "hotel", depF: wDepF, depN: wDepN, note: "前排 " + fmt(wStart - 30) + " 检票 / 普通 " + fmt(wStart - 10) + " 前完成检票；若已在小食街，饭后约 " + fmt(wStart - 22) + " 动身即可（步行约10min估算）" } });
   const gapChips = front && gapMin >= 20
     ? [{ p: "library", label: "📚 司徒氏图书馆（可选）" }, { p: "river", label: "📷 潭江沿岸散步（可选）" }]
     : [];
@@ -523,8 +527,8 @@ function buildDay2() {
   list.push({ id: "d2-sail", start: sStart, end: sEnd, place: "donglu", title: "《启航》（时间可改）", badges: ["book", "fix"], fixText: "已优化：普通座 13:40 动身", editable: "d2sail",
     walk: { from: "yinxin", depF: sDepF, depN: sDepN, note: "前排 " + fmt(sStart - 20) + " 到场 / 普通 " + fmt(sStart - 10) + " 前完成检票（无富余，别迟到）" } });
   list.push({ id: "d2-photo", start: sEnd, end: sEnd + 70, place: "library", title: "白天拍照主线", badges: ["opt"],
-    desc: "司徒氏图书馆（就在东路剧场旁）、潭江 S 弯、和平广场/婚礼堂/发明电灯公司旧址白天拍照；<b>荣安楼（西北河湾）+ 银信湖 + 粤韵戏台 + 岭南文化广场</b>串成一条西北拍照支线（Day1 没去成这里补）。",
-    chips: [{ p: "library", label: "📚 司徒氏图书馆" }, { p: "river", label: "📷 潭江S弯" }, { p: "peace", label: "⛲ 婚礼堂/电灯公司旧址" }, { p: "ronganlou", label: "📷 荣安楼（西北支线）" }, { p: "yinxinhu", label: "📷 银信湖·粤韵戏台" }],
+    desc: "司徒氏图书馆（就在东路剧场旁）、潭江 S 弯、和平广场/婚礼堂/发明电灯公司旧址白天拍照；<b>荣安楼就在荣安旅店旁</b>，银信湖 + 粤韵戏台 + 岭南文化广场都在旅店周边，出门即拍。",
+    chips: [{ p: "library", label: "📚 司徒氏图书馆" }, { p: "river", label: "📷 潭江S弯" }, { p: "peace", label: "⛲ 婚礼堂/电灯公司旧址" }, { p: "ronganlou", label: "📷 荣安楼（旅店旁）" }, { p: "yinxinhu", label: "📷 银信湖·粤韵戏台" }],
     route: ["donglu", "library", "river", "peace", "ronganlou", "yinxinhu"] });
   list.push({ id: "d2-free", start: sEnd + 70, end: toMin("17:30"), place: "lion", gap: true, title: "下午自由空档 · 西南片区 + 备选", badges: ["opt"],
     desc: "西南片区醒狮广场看《醒狮少年》、侨礼文创/开平会馆买伴手礼（李禧记崩砂、葵记陈皮、恩平烧饼）、赤子广场白天逛逛。小程序有余票可追加《摩登时代》（摩登剧场）；游船码头北站摇橹船 / 铛铛车镇站·南站。",
@@ -536,8 +540,8 @@ function buildDay2() {
       { p: "p-diaoloucoffee", label: "☕ 碉楼咖啡" }, { p: "p-aolai", label: "☕ 澳莱咖啡" }, { p: "p-ruixing", label: "☕ 瑞幸" }
     ] });
   list.push({ id: "d2-return", start: toMin("17:30"), end: toMin("18:00"), place: "gate", title: "北门叫顺风车返程", badges: ["move"],
-    desc: "游玩结束步行到北门，叫顺风车：<b>赤坎古镇北门 → 君林水岸B1 → 珠海莲花山小区西区</b>。",
-    walk: { from: "hotel", depF: "17:10", depN: "17:10", single: true, label: "预留" } });
+    desc: "游玩结束步行到北门（荣安旅店→北门约 8 分钟估算，很近），叫顺风车：<b>赤坎古镇北门 → 君林水岸B1 → 珠海莲花山小区西区</b>。",
+    walk: { from: "hotel", depF: "17:20", depN: "17:20", single: true, label: "预留" } });
   return list;
 }
 function rebuildNodes() { nodes = state.day === 1 ? buildDay1() : buildDay2(); }
@@ -649,11 +653,11 @@ function overviewItems() {
       { label: "逛吃+订夜宵", node: "d1-gap1" }, { label: "18:00 亮灯", node: "d1-light" }, { label: "19:20 火秀", node: "d1-fire" }
     ];
     if (state.guitu) arr.push({ label: "赶场归途", node: "d1-guitu" });
-    arr.push({ label: "取夜宵", node: "d1-gap2" }, { label: (state.guitu ? "约21:40" : "约21:00") + " 房间夜宵", node: "d1-supper" });
+    arr.push({ label: "取夜宵", node: "d1-gap2" }, { label: (state.guitu ? "约21:35" : "约21:05") + " 房间夜宵", node: "d1-supper" });
     return arr;
   }
   return [
-    { label: "早餐", node: "d2-breakfast" }, { label: "早上抢票", node: "d2-book" }, { label: "12:00 退房+午饭", node: "d2-lunch" },
+    { label: "早餐（隔壁长盛）", node: "d2-breakfast" }, { label: "早上抢票", node: "d2-book" }, { label: "12:00 退房+午饭", node: "d2-lunch" },
     { label: state.d2wedding + " 红色婚礼", node: "d2-wedding2" }, { label: state.d2sail + " 启航", node: "d2-sail" },
     { label: "拍照闲逛", node: "d2-photo" }, { label: "北门顺风车", node: "d2-return" }
   ];
@@ -692,14 +696,14 @@ function renderMap() {
   svgEl("ellipse", { cx: 620, cy: 428, rx: 52, ry: 26, fill: "var(--river)", opacity: .6 }, gBase);
   /* 道路 */
   const roads = [
-    "M375 90 L 420 300 L 470 430 L 520 560 L 555 620",
-    "M555 620 L 755 575 L 910 595 L 1100 640",
+    "M375 90 L 420 300 L 400 430 L 370 465",
+    "M370 465 L 470 520 L 545 560 L 755 575 L 910 595 L 1100 640",
     "M755 575 L 715 705 L 700 860",
-    "M555 620 L 410 705 L 300 800 L 255 840",
+    "M370 465 L 410 600 L 410 705 L 300 800 L 255 840",
     "M715 705 L 755 895 L 920 865",
     "M910 595 L 1000 545 L 1030 530",
     "M640 500 L 690 365 L 500 150",
-    "M555 620 L 545 560 L 640 500"
+    "M545 560 L 640 500"
   ];
   roads.forEach(d => svgEl("path", { d, fill: "none", stroke: "var(--line)", "stroke-width": 14, "stroke-linecap": "round", opacity: .8 }, gBase));
   /* 桥 */
@@ -744,7 +748,7 @@ function renderMap() {
       svgEl("text", { "text-anchor": "middle", y: 7, "font-size": 18 }, g).textContent = p.emoji;
     }
     /* 标签防重叠：默认右侧，特殊点位错位摆放 */
-    const off = { gate: [0, -28, "middle"], boatnorth: [24, 6, "start"], changsheng: [-24, 6, "end"], ronganlou: [0, -28, "middle"], yinxinhu: [24, 20, "start"], modeng: [0, -28, "middle"], market: [-24, 6, "end"], hotel: [24, -14, "start"], foodstreet: [-24, -6, "end"], station: [0, -28, "middle"], yinxin: [0, 36, "middle"], water: [0, -28, "middle"], donglu: [24, 6, "start"], peace: [24, 6, "start"], lion: [-24, 6, "end"], chizi: [0, 36, "middle"], datong: [0, 36, "middle"], tido: [0, 36, "middle"], library: [0, 36, "middle"], park: [0, 36, "middle"], river: [-24, -10, "end"], fountain: [24, 20, "start"] }[id] || [24, 6, "start"];
+    const off = { gate: [0, -28, "middle"], boatnorth: [24, 6, "start"], changsheng: [24, -8, "start"], ronganlou: [0, -28, "middle"], yinxinhu: [24, 20, "start"], modeng: [0, -28, "middle"], market: [-24, 6, "end"], hotel: [-24, 8, "end"], foodstreet: [24, -6, "start"], station: [0, -28, "middle"], yinxin: [0, 36, "middle"], water: [0, -28, "middle"], donglu: [24, 6, "start"], peace: [24, 6, "start"], lion: [-24, 6, "end"], chizi: [0, 36, "middle"], datong: [0, 36, "middle"], tido: [0, 36, "middle"], library: [0, 36, "middle"], park: [0, 36, "middle"], river: [-24, -10, "end"], fountain: [24, 20, "start"] }[id] || [24, 6, "start"];
     const label = svgEl("text", { x: off[0], y: off[1], "text-anchor": off[2], "font-size": 17, "font-weight": 700, fill: "var(--ink)", stroke: "var(--card2)", "stroke-width": 4, "paint-order": "stroke" }, g);
     label.textContent = p.short;
     g.addEventListener("click", e => { e.stopPropagation(); openDrawer(id); });
@@ -923,7 +927,7 @@ function openDrawer(pid) {
     html += '<div class="area">吃喝玩图层 · 营业状态以现场为准</div>';
     html += '<div class="sec"><h4>备注</h4><p>' + esc(p.note) + '</p></div>';
     const w = walkInfo("hotel", pid);
-    html += '<div class="sec"><h4>从永安旅店出发</h4><p>步行约 ' + w.min + ' 分钟 <span class="badge b-est">估算·以现场为准</span></p></div>';
+    html += '<div class="sec"><h4>从荣安旅店出发</h4><p>步行约 ' + w.min + ' 分钟 <span class="badge b-est">估算·以现场为准</span></p></div>';
   } else {
     html += '<h2>' + p.emoji + ' ' + esc(p.name) + '</h2><div class="area">' + esc(p.area) + '</div>';
     html += '<div class="sec"><h4>在这里可以干嘛 / 吃什么</h4><p>' + esc(p.what) + '</p>' + (p.pending ? '<p style="margin-top:4px"><span class="badge b-est">' + esc(p.pending) + '</span></p>' : '') + '</div>';
@@ -932,7 +936,7 @@ function openDrawer(pid) {
     }
     if (pid !== "hotel") {
       const w = walkInfo("hotel", pid);
-      html += '<div class="sec"><h4>从永安旅店出发</h4><p>步行约 ' + w.min + ' 分钟 ' + walkBadge(w) + '</p></div>';
+      html += '<div class="sec"><h4>从荣安旅店出发</h4><p>步行约 ' + w.min + ' 分钟 ' + walkBadge(w) + '</p></div>';
     }
     const today = nodes.filter(n => n.place === pid || (n.route || []).includes(pid));
     if (today.length) {
@@ -1008,13 +1012,13 @@ function bindControls() {
   document.querySelectorAll("#comboSeg button").forEach(b => b.addEventListener("click", () => {
     const c = +b.dataset.combo;
     if (c === state.combo) return;
-    setState({ combo: c, activeNodeId: null }, c === 1 ? "组合一：16:00 银信剧场《红色婚礼》，散场顺路和平广场" : "组合二：16:00 大同戏院《直上云霄》（东南角），出发提前 5 分钟，散场逛堤东路");
+    setState({ combo: c, activeNodeId: null }, c === 1 ? "组合一：16:00 银信剧场《红色婚礼》，散场顺路和平广场" : "组合二：16:00 大同戏院《直上云霄》（东南角，离旅店最远约 20min），散场逛堤东路");
   }));
   document.querySelectorAll("#seatSeg button").forEach(b => b.addEventListener("click", () => {
     if (b.dataset.seat === state.seat) return;
     setState({ seat: b.dataset.seat }, b.dataset.seat === "front" ? "抢前排：开场前 25–30 分钟到检票口（火秀需 18:35 离开亮灯）" : "普通座：至少开场前 10 分钟完成检票，再晚禁止入场");
   }));
-  $("#guituSwitch").addEventListener("click", () => setState({ guitu: !state.guitu, activeNodeId: null }, !state.guitu ? "已插入《归途》：19:47 立即动身，回房顺延至约 21:40" : "已移除《归途》分支，恢复默认夜宵动线"));
+  $("#guituSwitch").addEventListener("click", () => setState({ guitu: !state.guitu, activeNodeId: null }, !state.guitu ? "已插入《归途》：19:47 立即动身，回房顺延至约 21:35" : "已移除《归途》分支，恢复默认夜宵动线"));
   $("#themeBtn").addEventListener("click", () => { const cur = document.documentElement.dataset.theme; setState({ theme: cur === "night" ? "day" : "night" }); });
   $("#poiBtn").addEventListener("click", () => { state.poiOn = !state.poiOn; store.set("poiOn", state.poiOn); syncControls(); renderPois(); });
   $("#poiChips").innerHTML = Object.keys(POI_TYPES).map(t => '<button class="poichip" data-pt="' + t + '" style="border-color:' + POI_TYPES[t].color + '">' + POI_TYPES[t].label + '</button>').join("");
